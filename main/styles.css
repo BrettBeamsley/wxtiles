@@ -13,6 +13,64 @@
   box-sizing: border-box;
 }
 
+[hidden],
+.rain-forecast-mode #wxControls,
+.rain-forecast-mode #status,
+.rain-forecast-mode #meta,
+.rain-forecast-mode #values,
+.rain-forecast-mode .legend-wrap,
+.rain-forecast-mode .wx-map-legend,
+.rain-forecast-mode .wx-map-time {
+  display: none !important;
+}
+
+#wxControls,
+#rainForecast {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+#rainForecast h2 {
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+.rain-provenance {
+  white-space: pre-wrap;
+}
+
+#rainForecast summary {
+  cursor: pointer;
+  font-size: 0.75rem;
+}
+
+.rain-map-legend {
+  background: rgba(255, 255, 255, 0.94);
+  color: #202321;
+  padding: 10px;
+  border-radius: 10px;
+  max-width: min(460px, 65vw);
+  font: 11px "IBM Plex Mono", monospace;
+}
+
+.leaflet-bottom .rain-map-legend {
+  margin-bottom: 48px;
+}
+
+.rain-scale {
+  display: flex;
+  margin-top: 6px;
+}
+
+.rain-scale span {
+  flex: 1;
+  padding: 4px;
+  color: #fff;
+  text-shadow: 0 1px 3px #000;
+  text-align: center;
+}
+
 html,
 body {
   margin: 0;

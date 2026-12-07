@@ -25,6 +25,41 @@
         <p class="subtitle">Modern rebuild with full demo parity controls.</p>
 
         <div class="control-group">
+          <label for="viewMode">Weather display</label>
+          <select id="viewMode">
+            <option value="wx">WxTiles weather / radar</option>
+            <option value="rain">Rain nowcast: radar + WRF (pySTEPS)</option>
+          </select>
+        </div>
+
+        <section id="rainForecast" hidden>
+          <h2 id="rainHeading">Rain nowcast / semi-ensemble</h2>
+          <p class="subtitle">Experimental prediction. Check source times and contributions below; not a warning service.</p>
+          <div class="control-group">
+            <label for="rainProduct">Forecast product / WRF member</label>
+            <select id="rainProduct" disabled></select>
+          </div>
+          <div class="control-group">
+            <label for="rainTime">Forecast valid time (UTC)</label>
+            <select id="rainTime" disabled></select>
+          </div>
+          <div class="control-group">
+            <label for="rainOpacity">Rain overlay opacity</label>
+            <input id="rainOpacity" type="range" min="0.1" max="1" step="0.05" value="0.85" />
+          </div>
+          <div class="button-row tight">
+            <button id="rainPlay" type="button" disabled>Play forecast</button>
+            <button id="rainReload" type="button">Reload forecast</button>
+          </div>
+          <p id="rainStatus" class="stats" role="status" aria-live="polite"></p>
+          <details>
+            <summary>Rain sources, motion and WRF members</summary>
+            <p id="rainMembers" class="stats rain-provenance"></p>
+          </details>
+        </section>
+
+        <div id="wxControls">
+        <div class="control-group">
           <label for="datasetFilter">Filter</label>
           <input id="datasetFilter" type="text" placeholder="Type to filter datasets (blank = all)" />
         </div>
@@ -42,14 +77,6 @@
         <div class="control-group">
           <label for="timeSelect">Time</label>
           <select id="timeSelect"></select>
-        </div>
-
-        <div class="control-group">
-          <label for="basemapSelect">Basemap</label>
-          <select id="basemapSelect">
-            <option value="osm" selected>OpenStreetMap</option>
-            <option value="esriWorldImagery">Esri World Imagery</option>
-          </select>
         </div>
 
         <div class="button-row tight">
@@ -241,6 +268,15 @@
             <input id="glWavesCount" type="range" min="2" max="10" step="1" value="4" />
           </div>
         </section>
+        </div>
+
+        <div class="control-group">
+          <label for="basemapSelect">Basemap</label>
+          <select id="basemapSelect">
+            <option value="osm" selected>OpenStreetMap</option>
+            <option value="esriWorldImagery">Esri World Imagery</option>
+          </select>
+        </div>
 
         <div class="stats" id="status">Initializing map...</div>
         <div class="stats" id="meta">dataset=loading...</div>

@@ -1,4 +1,4 @@
-import { WxAPI } from "https://esm.sh/@metoceanapi/wxtiles-leaflet";
+import { setupRainForecast } from "./rain-forecast.js";
 
 const WX_DEMO_CSS_URL = "https://metoceanapi.github.io/wxtiles-leaflet/script/script.css";
 
@@ -66,6 +66,7 @@ const state = {
   allTimes: [],
   currentStyle: structuredClone(DEFAULT_STYLE),
   busy: false,
+  forecastActive: false,
   animating: false,
   animationAbort: undefined,
   cursorLatLng: L.latLng(0, 0),
@@ -561,6 +562,7 @@ async function ensureWxSymbolFonts() {
 async function ensureApi() {
   if (state.wxapi) return state.wxapi;
 
+  const { WxAPI } = await import("https://esm.sh/@metoceanapi/wxtiles-leaflet");
   state.wxapi = new WxAPI({
     dataServerURL: "https://tiles.metoceanapi.com/data/",
     maskURL: "auto",
@@ -679,8 +681,12 @@ async function reloadLayer(options = {}) {
       },
     );
 
+    const loaded = new Promise((resolve) => state.wxsource.once("load", resolve));
+    if (state.forecastActive) state.wxsource.setOpacity(0);
     map.addLayer(state.wxsource);
-    await new Promise((resolve) => state.wxsource.once("load", resolve));
+    await loaded;
+    if (state.forecastActive) map.removeLayer(state.wxsource);
+    state.wxsource.setOpacity(0.92);
 
     fillTimes(state.wxsource.getAllTimes(), previousTime || state.wxsource.getTime());
 
@@ -1198,4 +1204,16 @@ function bindEvents() {
 }
 
 bindEvents();
-void initialize();
+setupRainForecast(map, (active) => {
+  state.forecastActive = active;
+  stopAnimation();
+  if (state.recording) stopRecording(true);
+  if (state.wxsource) {
+    if (state.busy) state.wxsource.setOpacity(active ? 0 : 0.92);
+    else if (active) map.removeLayer(state.wxsource);
+    else if (!map.hasLayer(state.wxsource)) map.addLayer(state.wxsource);
+  }
+});
+void initialize().catch((error) => {
+  setStatus(`WxTiles initialization failed: ${error.message}`);
+});

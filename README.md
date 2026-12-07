@@ -76,6 +76,176 @@ The Route Forecast Explorer (`/route/`) provides interactive route planning and 
 - The weather layer uses `https://tiles.metoceanapi.com/data/`.
 - If your environment requires an API key, update `main.js` and pass custom request headers to `WxAPI`.
 
+## Radar-led rain nowcast (pySTEPS)
+
+In the **Main explorer**, select **Weather display -> Rain nowcast: radar + WRF (pySTEPS)**.
+The map displays georeferenced rain-rate overlays with a UTC forecast-time selector,
+play/stop, opacity control, reload button and fixed mm/h legend. Switching back restores
+the normal WxTiles weather/radar layer. Serve the site over HTTP; the forecast manifest
+cannot be fetched reliably from a `file:` URL.
+
+The default published product is **Radar-led blend mean**:
+
+- The initial field is the latest **numerical NZ radar** observation, converted from
+  reflectivity to estimated rain rate with the explicitly assumed **Z = 200 R^1.6**.
+  This is not a calibrated radar rain-rate analysis; rain type, hail and attenuation
+  can bias the estimate. Rates below 0.1 mm/h are dry/transparent; missing pixels
+  remain unknown, not dry.
+- Motion is estimated with **pySTEPS Lucas-Kanade optical flow** from the last three
+  radar scans, not from WRF winds. Each pair's displacement is normalized by its
+  actual elapsed time: the feed commonly alternates 7- and 8-minute intervals.
+- Through **+60 minutes**, the forecast is **100% radar extrapolation / 0% WRF**.
+  Then the WRF fraction increases linearly to **50% at +120 minutes**. There is no
+  model-only fill outside advected radar coverage. The map and status show the
+  contribution at each lead.
+- Later guidance uses actual WRF forecast precipitation, linearly interpolated in
+  time to each radar-origin forecast lead, not a second wind-driven extrapolation.
+  All six ECMWF/GFS/UKMO-driven 4/8 km WRF members are retained as correlated guidance.
+
+The selector also offers **Radar-only extrapolation**, **WRF-only comparison**,
+blended-member spread and each radar/WRF member. Spread is model disagreement,
+**not calibrated forecast uncertainty or a probability**. It is zero in the first
+hour **by construction**, not because the radar nowcast is certain.
+There are 13 frames per product: the initial field and +10 through +120 minutes.
+Only the initial radar field represents an observation-derived estimate;
+future frames are predictions, even when labelled 100% radar.
+
+### Generate the radar-led nowcast
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r tools\requirements-nowcast.txt
+.\.venv\Scripts\python.exe tools\generate_radar_nowcast.py
+```
+
+The **Rain sources, motion and WRF members** disclosure lists scan times, Z-R
+assumptions, optical-flow evidence, WRF cycles and bracketing valid times.
+Model cycles may differ, but each member is interpolated to the exact same forecast
+times. Unsupported radar units, gaps over 15 minutes, untrackable wet radar and
+missing model time brackets fail explicitly rather than substituting model winds,
+clamping times or silently reverting to model-only predictions. Fully dry scans
+may use explicitly identified zero-motion persistence.
+
+Radar must be no more than **20 minutes old** when selected and published. The viewer
+shows **STALE RADAR / REGENERATE** after that, including while a page remains open.
+**Generation is manual, not scheduled:** rerun the command to obtain new scans,
+then click **Reload forecast**. That button only reloads published output; it does not
+run Python. A stale warning is not removed by simply reloading old output.
+The numerical tiles can be PNG even at a `.webp` URL. Their v1 data header is checked;
+explicit HTTP 204 `x-not-found`/`y-not-found` responses are reported as unknown
+coverage. Other request or encoding errors fail rather than being treated as dry.
+The common zoom-5 grid is coarser than native radar resolution.
+
+### Generate the model-only NZ WRF semi-ensemble
+
+The previous model-only product is still available for independent comparison runs:
+
+```powershell
+.\.venv\Scripts\python.exe tools\generate_nz_ensemble.py
+```
+
+This replaces the main manifest with model-only output; run the radar generator again
+to restore the radar-led default. The model-only generator obtains the latest cycle for each feed from
+`https://tiles.metoceanapi.com/data/`, then selects the latest **shared valid time
+at or before now**. An exact common time can be supplied with
+`--valid-time "2026-12-07T20:00:00Z"`; unavailable or unaligned times fail explicitly.
+`--interval`, `--horizon` and `--output` have the same defaults as the snapshot tool.
+No member is silently dropped if a feed fails, and the previous published manifest
+remains intact on failure. HTTPS uses the operating system's certificate trust via
+`truststore`; certificate verification is not disabled.
+
+Input tiles for both generators are **numerical, quantized uint16 WxTiles fields**, not screenshots or
+rendered rain colours. Their RG channels hold data and the B-channel header holds
+the value limits. The one-pixel tile border is removed. All members use the common
+zoom-5 Web Mercator pixel grid over the intersection of their domains; this display
+grid does not add native model resolution. In the model-only generator each member's
+rain is extrapolated independently with pySTEPS before averaging. A statistical pixel requires **all six**
+members to be valid at that lead; missing coverage remains transparent rather than
+being treated as dry or allowing a changing member count.
+
+The model-only generator uses winds at **100 m**, not the historical
+snapshot's 200 m winds. Wind orientation is verified against the feed's
+`eastward_wind_at_100m_above_ground_level` and
+`northward_wind_at_100m_above_ground_level` metadata. Positive u is eastward and
+positive v is northward: advection follows the direction **toward** which the air
+moves, not the meteorological direction **from** which wind is reported.
+These feed components are already earth-relative; applying native WRF grid-to-earth
+rotation again would be wrong. The conversion to projected pixels includes map scale.
+Array y coordinates are normalized south-to-north, then flipped once for north-up PNGs.
+These WRF winds are **not used in the radar-led generator**.
+Model-only output is flagged **HISTORICAL / NOT CURRENT** when its input valid time
+is over three hours from now. Generation time never replaces source valid time.
+
+Native WRF grid-relative U/V require separate treatment, as described in the
+[WRF wind-rotation documentation](https://wrf-python.readthedocs.io/en/latest/user_api/generated/wrf.uvmet.html).
+The local snapshot tool handles grid-relative physical winds on conformal projections
+with map-scale factors, and rotates/scales earth-relative winds into projected axes.
+Contradictory CF component metadata is rejected. The original 1990 NetCDF conversion
+does **not** retain enough metadata to establish which reference its U/V use;
+that file's earlier east/north choice remains an assumption, not a confirmed property.
+
+### Generate from a WRF snapshot
+
+Python runs separately from the viewer; no Python application server is needed for display.
+Install the numerical dependencies in your virtual environment, then generate the static output.
+For example, in Windows PowerShell:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r tools\requirements-nowcast.txt
+.\.venv\Scripts\python.exe tools\generate_rain_nowcast.py "C:\path\to\wrf.nc" --wind-reference earth
+.\.venv\Scripts\python.exe -m http.server 8080
+```
+
+Open `http://localhost:8080/main/`. The default output is `main/nowcast/manifest.json`
+plus transparent PNGs in an immutable per-run subdirectory. Images are reprojected from
+the CF model grid to Web Mercator (including the NZ domain's dateline crossing), not
+simply stretched from a Lambert grid onto geographic bounds. The manifest is replaced
+only after all frames are written. To publish on GitHub Pages, include the manifest
+and its referenced run directory in the deployed repository. The raw NetCDF stays local.
+The Pages workflow does not run Python or obtain fresh weather inputs.
+
+Supported input is the CF-converted WRF layout used by the supplied snapshot:
+
+- `Precipitation_rate_surface(time1, y, x)` in `kg/m2/s`, `kg m-2 s-1` or `mm/h`;
+  mass flux is converted to mm/h, not treated as accumulated rain.
+- `u-component_of_wind_height_above_ground` and
+  `v-component_of_wind_height_above_ground(time1, height_above_ground, y, x)` in `m/s`.
+- Regular projected `x` and `y` axes in metres or kilometres and a CF `grid_mapping`.
+- An exact requested wind height, default **200 m**, with heights expressed in metres.
+
+Options include `--time-index 0`, `--wind-height 200`, `--interval 10`, `--horizon 120`,
+`--size 900` and `--output <directory>`. Horizon must be a positive multiple of interval.
+The wind reference is deliberately required: `--wind-reference earth` assumes east/north
+components and rotates/scales them into model-grid pixels; `grid` assumes model-grid
+x/y components in physical m/s, including projection-scale correction. The supplied
+snapshot does not identify that convention; its historical demonstration **assumes
+east/north**, as recorded in the manifest and viewer. Its valid time is
+**1990-01-01 00:00 UTC**, not current weather. Running this command replaces the main
+manifest with a single-member product; the viewer supports all three manifest formats.
+Unsupported units, missing heights, invalid grids and missing wind values fail explicitly.
+
+### Scientific limitations
+
+The radar extrapolation does not predict storm initiation, growth or decay.
+The model-only/snapshot generators instead advect rain with low-level winds, which
+are only a storm-motion proxy. None of these products is calibrated for forecast skill,
+warning use or probabilities. Missing rain and pixels advected from outside coverage
+remain unknown/transparent; rates below 0.1 mm/h are also transparent.
+The custom WxTiles style editor and animation recording apply to WxTiles mode only.
+
+The implemented blend is a transparent intensity-weighted radar/WRF blend, **not**
+the stochastic, scale-dependent pySTEPS STEPS blending algorithm or a data-assimilation
+system. Radar extrapolation can be wrong even when model-member spread is zero.
+The historical WRF snapshot is never blended with today's radar.
+Old run directories are retained
+so clients with an earlier manifest do not lose their frames; remove only known obsolete
+runs when they are no longer in use.
+
+Focused numerical and output tests:
+
+```powershell
+.\.venv\Scripts\python.exe -m unittest tools.test_rain_nowcast tools.test_nz_ensemble tools.test_radar_nowcast
+```
+
 ## GPX Route Analysis Workbook Tool
 
 This workspace includes a standalone GPX route analysis and POI enrichment tool that creates a print-ready `.xlsx` workbook for bikepacking, touring, and hiking route logistics.
