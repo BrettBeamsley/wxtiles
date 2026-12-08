@@ -134,8 +134,10 @@ Actions schedules generation and deployment every **10 minutes**, and also gener
 a forecast on pushes to `main` and manual workflow dispatches. Open viewers check
 for newly published output every minute, preserving the selected product and lead.
 **Reload forecast** fetches published output; it does not run Python.
-GitHub may delay scheduled jobs, and source or generation failures prevent a new
-deployment. The previous published forecast stays in place and the viewer shows
+Because GitHub may delay or skip cron jobs, each workflow run also dispatches the
+next run 10 minutes after it started; the cron schedule is a backup that restarts
+this chain if it stops. Source or generation failures prevent a new deployment
+but do not stop the chain. The previous published forecast stays in place and the viewer shows
 **STALE RADAR / REGENERATE** after 20 minutes; a reload cannot make old data current.
 Check the GitHub Actions run logs for generation and deployment failures.
 Local output still requires running the command above.
