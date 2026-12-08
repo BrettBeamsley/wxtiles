@@ -36,7 +36,8 @@ This repo now includes a Pages deployment workflow at `.github/workflows/deploy-
 2. Push this project to the `main` branch.
 3. In GitHub, go to **Settings -> Pages**.
 4. Under **Build and deployment**, set **Source** to **GitHub Actions**.
-5. The workflow **Deploy Static Site to GitHub Pages** will publish on every push to `main`.
+5. The workflow **Deploy Static Site to GitHub Pages** publishes on pushes to `main`,
+   manual dispatches and a 10-minute schedule.
 
 After deployment, your URLs will be:
 
@@ -80,7 +81,7 @@ The Route Forecast Explorer (`/route/`) provides interactive route planning and 
 
 In the **Main explorer**, select **Weather display -> Rain nowcast: radar + WRF (pySTEPS)**.
 The map displays georeferenced rain-rate overlays with a UTC forecast-time selector,
-play/stop, opacity control, reload button and fixed mm/h legend. Switching back restores
+play/stop, opacity control, reload button and product-specific mm/h legend. Switching back restores
 the normal WxTiles weather/radar layer. Serve the site over HTTP; the forecast manifest
 cannot be fetched reliably from a `file:` URL.
 
@@ -128,11 +129,16 @@ missing model time brackets fail explicitly rather than substituting model winds
 clamping times or silently reverting to model-only predictions. Fully dry scans
 may use explicitly identified zero-motion persistence.
 
-Radar must be no more than **20 minutes old** when selected and published. The viewer
-shows **STALE RADAR / REGENERATE** after that, including while a page remains open.
-**Generation is manual, not scheduled:** rerun the command to obtain new scans,
-then click **Reload forecast**. That button only reloads published output; it does not
-run Python. A stale warning is not removed by simply reloading old output.
+Radar must be no more than **20 minutes old** when selected and published. GitHub
+Actions schedules generation and deployment every **10 minutes**, and also generates
+a forecast on pushes to `main` and manual workflow dispatches. Open viewers check
+for newly published output every minute, preserving the selected product and lead.
+**Reload forecast** fetches published output; it does not run Python.
+GitHub may delay scheduled jobs, and source or generation failures prevent a new
+deployment. The previous published forecast stays in place and the viewer shows
+**STALE RADAR / REGENERATE** after 20 minutes; a reload cannot make old data current.
+Check the GitHub Actions run logs for generation and deployment failures.
+Local output still requires running the command above.
 The numerical tiles can be PNG even at a `.webp` URL. Their v1 data header is checked;
 explicit HTTP 204 `x-not-found`/`y-not-found` responses are reported as unknown
 coverage. Other request or encoding errors fail rather than being treated as dry.
@@ -204,7 +210,7 @@ the CF model grid to Web Mercator (including the NZ domain's dateline crossing),
 simply stretched from a Lambert grid onto geographic bounds. The manifest is replaced
 only after all frames are written. To publish on GitHub Pages, include the manifest
 and its referenced run directory in the deployed repository. The raw NetCDF stays local.
-The Pages workflow does not run Python or obtain fresh weather inputs.
+The Pages workflow always generates and publishes the radar-led product instead.
 
 Supported input is the CF-converted WRF layout used by the supplied snapshot:
 
@@ -239,9 +245,9 @@ The implemented blend is a transparent intensity-weighted radar/WRF blend, **not
 the stochastic, scale-dependent pySTEPS STEPS blending algorithm or a data-assimilation
 system. Radar extrapolation can be wrong even when model-member spread is zero.
 The historical WRF snapshot is never blended with today's radar.
-Old run directories are retained
-so clients with an earlier manifest do not lose their frames; remove only known obsolete
-runs when they are no longer in use.
+Local generators retain old run directories. Scheduled Pages deployments contain the
+generated run and the checked-in site files; an open viewer checks for new runs and
+also checks immediately if an older frame is no longer available.
 
 Focused numerical and output tests:
 

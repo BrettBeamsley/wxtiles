@@ -16,6 +16,8 @@ export function setupRainForecast(map, onVisibilityChange) {
   let loading = false;
   let active = false;
   let mapLabel;
+  let refreshing = false;
+  let refreshError = "";
 
   function currentProduct() {
     return manifest.products.find((item) => item.id === productSelect.value);
@@ -96,13 +98,14 @@ export function setupRainForecast(map, onVisibilityChange) {
     const contribution = manifest.radar && product.source !== "spread"
       ? ` | radar ${Math.round(frame.radarWeight * 100)}% / WRF ${Math.round(frame.modelWeight * 100)}%` : "";
     mapLabel.textContent = `${product.label} | ${frame.validTime} | +${frame.leadMinutes} min | ${freshness}${contribution}`;
-    status.textContent = describe(frame);
+    status.textContent = describe(frame) + (refreshError ? ` Automatic update check failed: ${refreshError}` : "");
   }
 
   async function showFrame(index) {
     const id = ++requestId;
     const product = currentProduct();
     const frame = product.frames[index];
+    let failed = false;
     loading = true;
     controls();
     status.textContent = `Loading +${frame.leadMinutes} min...`;
@@ -139,6 +142,7 @@ export function setupRainForecast(map, onVisibilityChange) {
     } catch (error) {
       candidate.remove();
       if (id === requestId && active) {
+        failed = true;
         stop();
         layer?.remove();
         layer = undefined;
@@ -149,6 +153,7 @@ export function setupRainForecast(map, onVisibilityChange) {
       if (id === requestId) {
         loading = false;
         controls();
+        if (failed) void refreshForecast();
       }
     }
   }
@@ -226,9 +231,19 @@ export function setupRainForecast(map, onVisibilityChange) {
     return data;
   }
 
-  async function load() {
+  async function fetchManifest() {
+    const response = await fetch(manifestUrl, { cache: "no-store", signal: AbortSignal.timeout(15000) });
+    if (!response.ok) throw new Error(`Forecast not available (HTTP ${response.status}).`);
+    return validate(await response.json());
+  }
+
+  async function load(data = undefined, preserveSelection = false) {
+    const previousProduct = preserveSelection && manifest ? productSelect.value : undefined;
+    const previousLead = preserveSelection && manifest ? currentProduct().frames[Number(time.value)].leadMinutes : 0;
+    const wasPlaying = preserveSelection && timer !== undefined;
     const id = ++requestId;
     stop();
+    refreshError = "";
     loading = true;
     manifest = undefined;
     layer?.remove();
@@ -237,9 +252,7 @@ export function setupRainForecast(map, onVisibilityChange) {
     controls();
     status.textContent = "Loading rain nowcast...";
     try {
-      const response = await fetch(manifestUrl, { cache: "no-store", signal: AbortSignal.timeout(15000) });
-      if (!response.ok) throw new Error(`Forecast not available (HTTP ${response.status}). Run the forecast generator first.`);
-      const data = validate(await response.json());
+      data = data || await fetchManifest();
       if (id !== requestId || !active) return;
       manifest = data;
       document.getElementById("rainHeading").textContent = data.radar ? "Radar-led rain nowcast" : "WRF model-only prediction";
@@ -249,12 +262,13 @@ export function setupRainForecast(map, onVisibilityChange) {
         option.textContent = product.label;
         return option;
       }));
+      if (data.products.some((product) => product.id === previousProduct)) productSelect.value = previousProduct;
       provenance.textContent = data.radar
         ? `Observed radar scans:\n${data.radar.scanTimes.join("\n")}\n\n${data.radar.conversion}.\n` +
           `${data.motion}.\nPair durations: ${data.radar.motion.pairMinutes.join(", ")} min; ` +
           `tracked vectors: ${data.radar.motion.trackedVectorsPerPair.join(", ")}.\n` +
           "100% radar through +60 min, then WRF reaches 50% at +120 min. No model fill outside radar coverage.\n" +
-          "Static output: rerun the radar generator to obtain new observations. Stale after 20 min.\n\n" +
+          "GitHub Pages is scheduled to update about every 10 min; local output requires regeneration. Stale after 20 min.\n\n" +
           data.members.map((member) => `${member.label}: cycle ${member.modelCycle}; ` +
             `rain guidance at ${member.validTimes.join(", ")}; winds not used.`).join("\n")
         : data.members
@@ -272,8 +286,13 @@ export function setupRainForecast(map, onVisibilityChange) {
         return option;
       }));
       legend.addTo(map);
-      map.fitBounds(data.bounds);
-      await showFrame(0);
+      if (!preserveSelection) map.fitBounds(data.bounds);
+      const index = Math.max(0, currentProduct().frames.findIndex((frame) => frame.leadMinutes === previousLead));
+      await showFrame(index);
+      if (wasPlaying && active && manifest === data && layer) {
+        play.textContent = "Stop forecast";
+        timer = setTimeout(advance, 700);
+      }
     } catch (error) {
       if (id === requestId && active) status.textContent = `Rain forecast error: ${error.message}`;
     } finally {
@@ -281,6 +300,30 @@ export function setupRainForecast(map, onVisibilityChange) {
         loading = false;
         controls();
       }
+    }
+  }
+
+  async function refreshForecast() {
+    if (!active || !manifest || loading || refreshing) return;
+    refreshing = true;
+    const previous = manifest;
+    try {
+      const data = await fetchManifest();
+      if (!active || manifest !== previous || loading) return;
+      refreshError = "";
+      if (data.products[0].frames[0].image !== previous.products[0].frames[0].image) {
+        await load(data, true);
+      } else if (layer) {
+        present(currentProduct().frames[Number(time.value)]);
+      }
+    } catch (error) {
+      if (active && manifest === previous) {
+        refreshError = error.message;
+        if (layer && !loading) present(currentProduct().frames[Number(time.value)]);
+        else if (!loading) status.textContent = `Automatic update check failed: ${refreshError}`;
+      }
+    } finally {
+      refreshing = false;
     }
   }
 
@@ -333,6 +376,7 @@ export function setupRainForecast(map, onVisibilityChange) {
   opacity.addEventListener("input", () => layer?.setOpacity(Number(opacity.value)));
   setInterval(() => {
     if (active && manifest && layer && !loading) present(currentProduct().frames[Number(time.value)]);
+    void refreshForecast();
   }, 60000);
   controls();
 }

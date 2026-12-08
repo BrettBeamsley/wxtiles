@@ -204,7 +204,7 @@ def generate(output: Path, interval: int = 10, horizon: int = 120) -> dict:
             "Radar coverage gaps and advection outside radar coverage remain unknown; no model-only fill",
             "WRF guidance uses actual forecast rain-rate fields interpolated to radar valid times",
             "Correlated WRF spread is not calibrated uncertainty; it is zero early by construction",
-            "Static generation, not an automatically refreshed or warning-quality service",
+            "Scheduled static generation may be delayed or fail; not a warning-quality service",
         ],
         "products": [],
     }
