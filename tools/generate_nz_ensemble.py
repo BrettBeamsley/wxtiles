@@ -223,9 +223,11 @@ SPREAD_COLORS = ["#d9d9d9", "#c5e8ff", "#91cfff", "#369cf0", "#2066d6",
 
 
 def write_product(directory: Path, run_id: str, key: str, label: str, description: str,
-                  frames: np.ndarray, origin: np.datetime64, interval: int) -> dict:
-    levels, colors = (SPREAD_LEVELS, SPREAD_COLORS) if key == "spread" else (LEVELS, COLORS)
-    product = {"id": key, "label": label, "description": description, "units": "mm/h",
+                  frames: np.ndarray, origin: np.datetime64, interval: int, *,
+                  units: str = "mm/h", palette: tuple[list[float], list[str]] | None = None) -> dict:
+    levels, colors = palette if palette is not None else (
+        (SPREAD_LEVELS, SPREAD_COLORS) if key == "spread" else (LEVELS, COLORS))
+    product = {"id": key, "label": label, "description": description, "units": units,
                "levels": levels, "colors": colors, "frames": []}
     for i, frame in enumerate(frames):
         image_name = f"{key}_{i * interval:03d}.png"

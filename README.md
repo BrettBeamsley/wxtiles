@@ -121,6 +121,10 @@ future frames are predictions, even when labelled 100% radar.
 .\.venv\Scripts\python.exe tools\generate_radar_nowcast.py
 ```
 
+Add `--terrain` to include the experimental terrain products described below.
+The deployment workflow includes this option; the default selected product remains
+the original radar-led blend.
+
 The **Rain sources, motion and WRF members** disclosure lists scan times, Z-R
 assumptions, optical-flow evidence, WRF cycles and bracketing valid times.
 Model cycles may differ, but each member is interpolated to the exact same forecast
@@ -145,6 +149,93 @@ The numerical tiles can be PNG even at a `.webp` URL. Their v1 data header is ch
 explicit HTTP 204 `x-not-found`/`y-not-found` responses are reported as unknown
 coverage. Other request or encoding errors fail rather than being treated as dry.
 The common zoom-5 grid is coarser than native radar resolution.
+
+### Experimental flow-dependent terrain adjustment
+
+Select **Terrain-adjusted radar (experimental)** in the forecast product selector.
+The existing radar-led blend and radar-only extrapolation are unchanged. Terrain
+products use radar-derived optical flow for movement and **no WRF precipitation**;
+WRF supplies atmospheric forcing only. They are an uncalibrated experiment, not
+validated improvements or a warning service.
+
+```powershell
+.\.venv\Scripts\python.exe tools\generate_radar_nowcast.py --terrain
+.\.venv\Scripts\python.exe -m unittest tools.test_terrain_nowcast tools.test_radar_nowcast tools.test_nz_ensemble
+```
+
+The six WRF feeds currently expose winds at **10 m and 100 m AGL**, not upper-air
+or cloud-layer wind profiles. All six members use the following verified numerical
+fields, interpolated between forecast times to every radar forecast lead:
+
+- Earth-relative eastward/northward winds at both heights: weighted 25% at 10 m
+  and 75% at 100 m. These drive uplift, not replacement storm motion.
+- **2 m relative humidity and temperature**, **sea-level pressure**, **cloud
+  cover**, and **CAPE**. Approximate surface pressure is obtained hypsometrically
+  from sea-level pressure, DEM height and 2 m temperature. Surface vapour content
+  and a dewpoint-based lifting-condensation-level proxy gate the response;
+  cloud cover reduces clear-sky response and CAPE damps it in convection.
+- Wind orientation and all field units/standard names are checked. Missing inputs
+  remain unknown, rather than becoming calm winds or dry air.
+
+Terrain comes from public [Mapzen Terrain Tiles on AWS](https://registry.opendata.aws/terrain-tiles/)
+in Terrarium format (zoom 7), with no API key. Negative elevations are clamped to
+zero before 4x4 averaging onto the forecast grid, so ocean bathymetry cannot create
+uplift. A Gaussian filter with sigma one forecast cell smooths terrain before
+gradients are calculated. Ground distances use Web Mercator's latitude-dependent
+scale correction; array rows increase northward. This is roughly 3–4 km working
+resolution across NZ, not a valley-scale downscaling product.
+
+Kinematic uplift is `w = u * dh/dx + v * dh/dy` in m/s. A signed `tanh(w / 0.3)`
+response, gated by moisture/cloud and CAPE, defines an equilibrium terrain factor.
+Moisture uses a reference specific humidity of 0.008 kg/kg and an LCL decay scale
+of 1000 m; CAPE damping is `1 / (1 + CAPE / 500)`. A two-point upwind average
+(current position and 5 minutes upstream in the low-level wind) approximates
+delayed fallout/spillover. These response scales and the height weights are
+**experimental choices, not coefficients fitted to NZ rainfall**.
+
+To avoid simply multiplying terrain enhancement already present in radar, each
+lead uses the new equilibrium factor divided by the **initial factor transported
+with the radar motion**. The log ratio relaxes with a 20-minute response time and
+is bounded to a total **0.5x–2x** adjustment relative to radar-only extrapolation.
+It is calculated from the original forecast at every lead, not compounded each
+step. The initial radar frame is unchanged; dry radar stays dry and coverage
+gaps remain unknown.
+
+Four separate products are published:
+
+- **Terrain-adjusted radar:** equal-weight mean of six terrain-forced radar
+  members, in mm/h.
+- **Terrain-member spread:** correlated forcing sensitivity in mm/h, **not**
+  calibrated forecast error; zero at lead zero by construction.
+- **Terrain upslope forcing:** mean kinematic uplift in m/s, positive for upslope
+  and negative for downslope. It is not observed atmospheric vertical velocity.
+- **Terrain enhancement / shadow:** mean percentage adjustment relative to
+  radar-only advection. Brown is suppression, teal enhancement and grey near-zero;
+  transparent pixels are unknown. This is adjustment potential in dry pixels,
+  not newly generated rainfall or a probability.
+
+Surface fields cannot establish cloud depth, cloud-layer humidity, stability,
+flow blocking or microphysical fallout accurately. Downslope wind is not proof of
+a rain shadow. Optical flow can still contain terrain-related growth/decay biases.
+Skill must be evaluated using independent subsequent radar/gauge observations
+before considering a change to the default forecast.
+
+DEM downloads are cached in `.cache/nowcast-dem/` (ignored by Git); Actions restores
+the same static cache. No new Python dependencies are required. If terrain
+downloads, metadata or calculations fail, generation reports a warning and
+publishes the unchanged base products with an explicit **Experimental terrain
+unavailable** message, not old terrain imagery disguised as fresh data.
+
+**DEM attribution:** Mapzen Terrain Tiles. New Zealand terrain: Copyright 2011
+Crown copyright (c) Land Information New Zealand and the New Zealand Government
+(All rights reserved), licensed under
+[CC BY 3.0 NZ](https://creativecommons.org/licenses/by/3.0/nz/).
+Global SRTM/GMTED2010 data courtesy of USGS; ETOPO1 data from NOAA.
+Elevation has been clamped, averaged and smoothed as described above; these
+modifications are not endorsed by the data providers. See the
+[provider attribution and licence details](https://github.com/tilezen/joerd/blob/master/docs/attribution.md).
+Full terrain provenance, assumptions, parameters and attribution also appear in
+the viewer's sources disclosure.
 
 ### Generate the model-only NZ WRF semi-ensemble
 

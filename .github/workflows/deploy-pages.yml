@@ -40,8 +40,14 @@ jobs:
       - name: Install nowcast dependencies
         run: python -m pip install -r tools/requirements-nowcast.txt
 
+      - name: Cache static terrain tiles
+        uses: actions/cache@v4
+        with:
+          path: .cache/nowcast-dem
+          key: nowcast-dem-terrarium-z7-v1
+
       - name: Generate current radar-led forecast
-        run: python tools/generate_radar_nowcast.py
+        run: python tools/generate_radar_nowcast.py --terrain
 
       - name: Configure Pages
         uses: actions/configure-pages@v5

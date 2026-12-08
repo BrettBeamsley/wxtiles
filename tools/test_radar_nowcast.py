@@ -72,7 +72,7 @@ class RadarNowcastTests(unittest.TestCase):
                    return_value=(np.empty((0, 2)), np.empty((0, 2)))):
             with self.assertRaisesRegex(ValueError, "no WRF-wind fallback"):
                 radar_forecast(np.ones((3, 10, 10)), times, 10, 120)
-            result, evidence = radar_forecast(np.zeros((3, 10, 10)), times, 10, 120)
+            result, evidence, _ = radar_forecast(np.zeros((3, 10, 10)), times, 10, 120)
         self.assertIn("Dry radar", evidence["method"])
         np.testing.assert_allclose(result[:, 3:7, 3:7], 0)
 

@@ -1,15 +1,15 @@
 {
   "schemaVersion": 3,
   "product": "radar-wrf-pysteps-blend",
-  "analysisTime": "2026-12-08T00:16:00Z",
-  "generatedAt": "2026-12-08T00:26:02.317797+00:00",
+  "analysisTime": "2026-12-08T03:01:00Z",
+  "generatedAt": "2026-12-08T03:07:55.793511+00:00",
   "motion": "pySTEPS Lucas-Kanade optical flow from radar scan pairs; no WRF winds used",
   "radar": {
     "dataset": "obs-radar.rain.nzl.national",
     "scanTimes": [
-      "2026-12-08T00:01:00Z",
-      "2026-12-08T00:08:00Z",
-      "2026-12-08T00:16:00Z"
+      "2026-12-08T02:46:00Z",
+      "2026-12-08T02:53:00Z",
+      "2026-12-08T03:01:00Z"
     ],
     "conversion": "Estimated rain rate: Z = 200 R^1.6; not calibrated radar rainfall",
     "zrA": 200,
@@ -22,8 +22,8 @@
         8.0
       ],
       "trackedVectorsPerPair": [
-        68,
-        66
+        71,
+        79
       ],
       "units": "grid pixels per 10 minutes",
       "wrfWindUsed": false
@@ -40,12 +40,12 @@
       "id": "ecmwf4km",
       "label": "WRF ECMWF 4 km",
       "dataset": "wrf-ecmwf.nzl.national-4km",
-      "modelCycle": "2026-12-07T00:00:00Z",
+      "modelCycle": "2026-12-07T12:00:00Z",
       "validTimes": [
-        "2026-12-08T00:00:00Z",
-        "2026-12-08T01:00:00Z",
-        "2026-12-08T02:00:00Z",
-        "2026-12-08T03:00:00Z"
+        "2026-12-08T03:00:00Z",
+        "2026-12-08T04:00:00Z",
+        "2026-12-08T05:00:00Z",
+        "2026-12-08T06:00:00Z"
       ],
       "nominalResolutionKm": 4,
       "weight": 0.16666666666666666,
@@ -57,10 +57,10 @@
       "dataset": "wrf-ecmwf.nzl.national-8km",
       "modelCycle": "2026-12-07T12:00:00Z",
       "validTimes": [
-        "2026-12-08T00:00:00Z",
-        "2026-12-08T01:00:00Z",
-        "2026-12-08T02:00:00Z",
-        "2026-12-08T03:00:00Z"
+        "2026-12-08T03:00:00Z",
+        "2026-12-08T04:00:00Z",
+        "2026-12-08T05:00:00Z",
+        "2026-12-08T06:00:00Z"
       ],
       "nominalResolutionKm": 8,
       "weight": 0.16666666666666666,
@@ -72,10 +72,10 @@
       "dataset": "wrf-gfs.nzl.national-4km",
       "modelCycle": "2026-12-07T12:00:00Z",
       "validTimes": [
-        "2026-12-08T00:00:00Z",
-        "2026-12-08T01:00:00Z",
-        "2026-12-08T02:00:00Z",
-        "2026-12-08T03:00:00Z"
+        "2026-12-08T03:00:00Z",
+        "2026-12-08T04:00:00Z",
+        "2026-12-08T05:00:00Z",
+        "2026-12-08T06:00:00Z"
       ],
       "nominalResolutionKm": 4,
       "weight": 0.16666666666666666,
@@ -85,12 +85,12 @@
       "id": "gfs8km",
       "label": "WRF GFS 8 km",
       "dataset": "wrf-gfs.nzl.national-8km",
-      "modelCycle": "2026-12-07T06:00:00Z",
+      "modelCycle": "2026-12-07T12:00:00Z",
       "validTimes": [
-        "2026-12-08T00:00:00Z",
-        "2026-12-08T01:00:00Z",
-        "2026-12-08T02:00:00Z",
-        "2026-12-08T03:00:00Z"
+        "2026-12-08T03:00:00Z",
+        "2026-12-08T04:00:00Z",
+        "2026-12-08T05:00:00Z",
+        "2026-12-08T06:00:00Z"
       ],
       "nominalResolutionKm": 8,
       "weight": 0.16666666666666666,
@@ -102,10 +102,10 @@
       "dataset": "wrf-ukmo.nzl.national-4km",
       "modelCycle": "2026-12-07T12:00:00Z",
       "validTimes": [
-        "2026-12-08T00:00:00Z",
-        "2026-12-08T01:00:00Z",
-        "2026-12-08T02:00:00Z",
-        "2026-12-08T03:00:00Z"
+        "2026-12-08T03:00:00Z",
+        "2026-12-08T04:00:00Z",
+        "2026-12-08T05:00:00Z",
+        "2026-12-08T06:00:00Z"
       ],
       "nominalResolutionKm": 4,
       "weight": 0.16666666666666666,
@@ -117,10 +117,10 @@
       "dataset": "wrf-ukmo.nzl.national-8km",
       "modelCycle": "2026-12-07T12:00:00Z",
       "validTimes": [
-        "2026-12-08T00:00:00Z",
-        "2026-12-08T01:00:00Z",
-        "2026-12-08T02:00:00Z",
-        "2026-12-08T03:00:00Z"
+        "2026-12-08T03:00:00Z",
+        "2026-12-08T04:00:00Z",
+        "2026-12-08T05:00:00Z",
+        "2026-12-08T06:00:00Z"
       ],
       "nominalResolutionKm": 8,
       "weight": 0.16666666666666666,
@@ -137,6 +137,151 @@
       179.38476562499997
     ]
   ],
+  "terrain": {
+    "status": "available",
+    "experimental": true,
+    "method": "Radar advection times relaxed equilibrium terrain factor / advected initial factor",
+    "wrfRole": "Atmospheric terrain forcing only; no WRF precipitation in terrain products",
+    "windReference": "earth",
+    "motionChanged": false,
+    "parameters": {
+      "windHeightsMetresAGL": [
+        10,
+        100
+      ],
+      "windWeights": [
+        0.25,
+        0.75
+      ],
+      "upliftScaleMetresPerSecond": 0.3,
+      "responseMinutes": 20,
+      "spilloverMinutes": 5,
+      "specificHumidityReferenceKgKg": 0.008,
+      "liftingCondensationLevelScaleMetres": 1000,
+      "capeDampingScaleJkg": 500,
+      "minimumFactor": 0.5,
+      "maximumFactor": 2.0
+    },
+    "fields": {
+      "wind.speed.eastward.at-10m": {
+        "standard_name": "eastward_wind_at_10m_above_ground_level",
+        "units": "m.s^{-1}"
+      },
+      "wind.speed.northward.at-10m": {
+        "standard_name": "northward_wind_at_10m_above_ground_level",
+        "units": "m.s^{-1}"
+      },
+      "wind.speed.eastward.at-100m": {
+        "standard_name": "eastward_wind_at_100m_above_ground_level",
+        "units": "m.s^{-1}"
+      },
+      "wind.speed.northward.at-100m": {
+        "standard_name": "northward_wind_at_100m_above_ground_level",
+        "units": "m.s^{-1}"
+      },
+      "air.humidity.at-2m": {
+        "standard_name": "relative_humidity_at_2m_above_ground_level",
+        "units": "percent"
+      },
+      "air.temperature.at-2m": {
+        "standard_name": "air_temperature_at_2m_above_ground_level",
+        "units": "K"
+      },
+      "air.pressure.at-sea-level": {
+        "standard_name": "air_pressure_at_sea_level",
+        "units": "Pa"
+      },
+      "cloud.cover": {
+        "standard_name": "cloud_area_fraction",
+        "units": "percent"
+      },
+      "atmosphere.convective.potential.energy": {
+        "standard_name": "atmosphere_convective_available_potential_energy",
+        "units": "J.kg^{-1}"
+      }
+    },
+    "members": [
+      {
+        "dataset": "wrf-ecmwf.nzl.national-4km",
+        "modelCycle": "2026-12-07T12:00:00Z",
+        "validTimes": [
+          "2026-12-08T03:00:00Z",
+          "2026-12-08T04:00:00Z",
+          "2026-12-08T05:00:00Z",
+          "2026-12-08T06:00:00Z"
+        ]
+      },
+      {
+        "dataset": "wrf-ecmwf.nzl.national-8km",
+        "modelCycle": "2026-12-07T12:00:00Z",
+        "validTimes": [
+          "2026-12-08T03:00:00Z",
+          "2026-12-08T04:00:00Z",
+          "2026-12-08T05:00:00Z",
+          "2026-12-08T06:00:00Z"
+        ]
+      },
+      {
+        "dataset": "wrf-gfs.nzl.national-4km",
+        "modelCycle": "2026-12-07T12:00:00Z",
+        "validTimes": [
+          "2026-12-08T03:00:00Z",
+          "2026-12-08T04:00:00Z",
+          "2026-12-08T05:00:00Z",
+          "2026-12-08T06:00:00Z"
+        ]
+      },
+      {
+        "dataset": "wrf-gfs.nzl.national-8km",
+        "modelCycle": "2026-12-07T12:00:00Z",
+        "validTimes": [
+          "2026-12-08T03:00:00Z",
+          "2026-12-08T04:00:00Z",
+          "2026-12-08T05:00:00Z",
+          "2026-12-08T06:00:00Z"
+        ]
+      },
+      {
+        "dataset": "wrf-ukmo.nzl.national-4km",
+        "modelCycle": "2026-12-07T12:00:00Z",
+        "validTimes": [
+          "2026-12-08T03:00:00Z",
+          "2026-12-08T04:00:00Z",
+          "2026-12-08T05:00:00Z",
+          "2026-12-08T06:00:00Z"
+        ]
+      },
+      {
+        "dataset": "wrf-ukmo.nzl.national-8km",
+        "modelCycle": "2026-12-07T12:00:00Z",
+        "validTimes": [
+          "2026-12-08T03:00:00Z",
+          "2026-12-08T04:00:00Z",
+          "2026-12-08T05:00:00Z",
+          "2026-12-08T06:00:00Z"
+        ]
+      }
+    ],
+    "dem": {
+      "source": "Mapzen Terrain Tiles (LINZ / USGS / NOAA)",
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium",
+      "zoom": 7,
+      "attribution": "Mapzen Terrain Tiles; New Zealand terrain: Copyright 2011 Crown copyright (c) Land Information New Zealand and the New Zealand Government (All rights reserved), CC BY 3.0 NZ; global SRTM/GMTED2010: USGS; ETOPO1: NOAA.",
+      "license": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "processing": "Ocean elevations clamped to zero; 4x4 cell means; Gaussian sigma 1 forecast cell",
+      "groundDistance": "Web Mercator distances corrected by cos(latitude)"
+    },
+    "limitations": [
+      "Uncalibrated heuristic, not validated forecast skill or quantitative orographic rainfall",
+      "Only 10 m / 100 m AGL winds and surface thermodynamics are available, not cloud-layer profiles",
+      "Surface RH, approximate surface pressure and LCL do not determine cloud depth or stability",
+      "CAPE dampens the correction in convection; it is not a stability-profile calculation",
+      "Windward/lee response uses 5-minute delayed fallout; it is not resolved cloud microphysics or blocking",
+      "Initial terrain imprint removal is approximate; radar motion itself can still contain growth/decay bias",
+      "Dry radar remains dry; missing radar/WRF/DEM remains unknown; no new storm initiation",
+      "Terrain-member spread is correlated forcing sensitivity, not calibrated confidence"
+    ]
+  },
   "grid": {
     "crs": "EPSG:3857",
     "tileZoom": 5,
@@ -154,7 +299,7 @@
     "Radar coverage gaps and advection outside radar coverage remain unknown; no model-only fill",
     "WRF guidance uses actual forecast rain-rate fields interpolated to radar valid times",
     "Correlated WRF spread is not calibrated uncertainty; it is zero early by construction",
-    "Static generation, not an automatically refreshed or warning-quality service"
+    "Scheduled static generation may be delayed or fail; not a warning-quality service"
   ],
   "products": [
     {
@@ -185,105 +330,105 @@
       "frames": [
         {
           "leadMinutes": 0,
-          "validTime": "2026-12-08T00:16:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/radar_mean_000.png",
-          "validPixels": 17677,
+          "validTime": "2026-12-08T03:01:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/radar_mean_000.png",
+          "validPixels": 19329,
           "modelWeight": 0.0,
           "radarWeight": 1.0
         },
         {
           "leadMinutes": 10,
-          "validTime": "2026-12-08T00:26:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/radar_mean_010.png",
-          "validPixels": 14943,
+          "validTime": "2026-12-08T03:11:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/radar_mean_010.png",
+          "validPixels": 16017,
           "modelWeight": 0.0,
           "radarWeight": 1.0
         },
         {
           "leadMinutes": 20,
-          "validTime": "2026-12-08T00:36:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/radar_mean_020.png",
-          "validPixels": 15054,
+          "validTime": "2026-12-08T03:21:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/radar_mean_020.png",
+          "validPixels": 15912,
           "modelWeight": 0.0,
           "radarWeight": 1.0
         },
         {
           "leadMinutes": 30,
-          "validTime": "2026-12-08T00:46:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/radar_mean_030.png",
-          "validPixels": 15314,
+          "validTime": "2026-12-08T03:31:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/radar_mean_030.png",
+          "validPixels": 15826,
           "modelWeight": 0.0,
           "radarWeight": 1.0
         },
         {
           "leadMinutes": 40,
-          "validTime": "2026-12-08T00:56:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/radar_mean_040.png",
-          "validPixels": 15403,
+          "validTime": "2026-12-08T03:41:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/radar_mean_040.png",
+          "validPixels": 15668,
           "modelWeight": 0.0,
           "radarWeight": 1.0
         },
         {
           "leadMinutes": 50,
-          "validTime": "2026-12-08T01:06:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/radar_mean_050.png",
-          "validPixels": 15579,
+          "validTime": "2026-12-08T03:51:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/radar_mean_050.png",
+          "validPixels": 15543,
           "modelWeight": 0.0,
           "radarWeight": 1.0
         },
         {
           "leadMinutes": 60,
-          "validTime": "2026-12-08T01:16:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/radar_mean_060.png",
-          "validPixels": 15699,
+          "validTime": "2026-12-08T04:01:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/radar_mean_060.png",
+          "validPixels": 15474,
           "modelWeight": 0.0,
           "radarWeight": 1.0
         },
         {
           "leadMinutes": 70,
-          "validTime": "2026-12-08T01:26:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/radar_mean_070.png",
-          "validPixels": 15887,
+          "validTime": "2026-12-08T04:11:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/radar_mean_070.png",
+          "validPixels": 15384,
           "modelWeight": 0.08333333333333333,
           "radarWeight": 0.9166666666666666
         },
         {
           "leadMinutes": 80,
-          "validTime": "2026-12-08T01:36:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/radar_mean_080.png",
-          "validPixels": 15980,
+          "validTime": "2026-12-08T04:21:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/radar_mean_080.png",
+          "validPixels": 15289,
           "modelWeight": 0.16666666666666666,
           "radarWeight": 0.8333333333333334
         },
         {
           "leadMinutes": 90,
-          "validTime": "2026-12-08T01:46:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/radar_mean_090.png",
-          "validPixels": 16164,
+          "validTime": "2026-12-08T04:31:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/radar_mean_090.png",
+          "validPixels": 15232,
           "modelWeight": 0.25,
           "radarWeight": 0.75
         },
         {
           "leadMinutes": 100,
-          "validTime": "2026-12-08T01:56:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/radar_mean_100.png",
-          "validPixels": 16287,
+          "validTime": "2026-12-08T04:41:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/radar_mean_100.png",
+          "validPixels": 15136,
           "modelWeight": 0.3333333333333333,
           "radarWeight": 0.6666666666666667
         },
         {
           "leadMinutes": 110,
-          "validTime": "2026-12-08T02:06:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/radar_mean_110.png",
-          "validPixels": 16417,
+          "validTime": "2026-12-08T04:51:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/radar_mean_110.png",
+          "validPixels": 15000,
           "modelWeight": 0.4166666666666667,
           "radarWeight": 0.5833333333333333
         },
         {
           "leadMinutes": 120,
-          "validTime": "2026-12-08T02:16:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/radar_mean_120.png",
-          "validPixels": 16469,
+          "validTime": "2026-12-08T05:01:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/radar_mean_120.png",
+          "validPixels": 14917,
           "modelWeight": 0.5,
           "radarWeight": 0.5
         }
@@ -318,105 +463,105 @@
       "frames": [
         {
           "leadMinutes": 0,
-          "validTime": "2026-12-08T00:16:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/radar_only_000.png",
-          "validPixels": 17677,
+          "validTime": "2026-12-08T03:01:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/radar_only_000.png",
+          "validPixels": 19329,
           "modelWeight": 0.0,
           "radarWeight": 1.0
         },
         {
           "leadMinutes": 10,
-          "validTime": "2026-12-08T00:26:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/radar_only_010.png",
-          "validPixels": 14943,
+          "validTime": "2026-12-08T03:11:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/radar_only_010.png",
+          "validPixels": 16017,
           "modelWeight": 0.0,
           "radarWeight": 1.0
         },
         {
           "leadMinutes": 20,
-          "validTime": "2026-12-08T00:36:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/radar_only_020.png",
-          "validPixels": 15054,
+          "validTime": "2026-12-08T03:21:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/radar_only_020.png",
+          "validPixels": 15912,
           "modelWeight": 0.0,
           "radarWeight": 1.0
         },
         {
           "leadMinutes": 30,
-          "validTime": "2026-12-08T00:46:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/radar_only_030.png",
-          "validPixels": 15314,
+          "validTime": "2026-12-08T03:31:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/radar_only_030.png",
+          "validPixels": 15826,
           "modelWeight": 0.0,
           "radarWeight": 1.0
         },
         {
           "leadMinutes": 40,
-          "validTime": "2026-12-08T00:56:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/radar_only_040.png",
-          "validPixels": 15403,
+          "validTime": "2026-12-08T03:41:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/radar_only_040.png",
+          "validPixels": 15668,
           "modelWeight": 0.0,
           "radarWeight": 1.0
         },
         {
           "leadMinutes": 50,
-          "validTime": "2026-12-08T01:06:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/radar_only_050.png",
-          "validPixels": 15579,
+          "validTime": "2026-12-08T03:51:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/radar_only_050.png",
+          "validPixels": 15543,
           "modelWeight": 0.0,
           "radarWeight": 1.0
         },
         {
           "leadMinutes": 60,
-          "validTime": "2026-12-08T01:16:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/radar_only_060.png",
-          "validPixels": 15699,
+          "validTime": "2026-12-08T04:01:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/radar_only_060.png",
+          "validPixels": 15474,
           "modelWeight": 0.0,
           "radarWeight": 1.0
         },
         {
           "leadMinutes": 70,
-          "validTime": "2026-12-08T01:26:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/radar_only_070.png",
-          "validPixels": 15887,
+          "validTime": "2026-12-08T04:11:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/radar_only_070.png",
+          "validPixels": 15384,
           "modelWeight": 0.0,
           "radarWeight": 1.0
         },
         {
           "leadMinutes": 80,
-          "validTime": "2026-12-08T01:36:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/radar_only_080.png",
-          "validPixels": 15980,
+          "validTime": "2026-12-08T04:21:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/radar_only_080.png",
+          "validPixels": 15289,
           "modelWeight": 0.0,
           "radarWeight": 1.0
         },
         {
           "leadMinutes": 90,
-          "validTime": "2026-12-08T01:46:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/radar_only_090.png",
-          "validPixels": 16165,
+          "validTime": "2026-12-08T04:31:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/radar_only_090.png",
+          "validPixels": 15233,
           "modelWeight": 0.0,
           "radarWeight": 1.0
         },
         {
           "leadMinutes": 100,
-          "validTime": "2026-12-08T01:56:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/radar_only_100.png",
-          "validPixels": 16289,
+          "validTime": "2026-12-08T04:41:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/radar_only_100.png",
+          "validPixels": 15141,
           "modelWeight": 0.0,
           "radarWeight": 1.0
         },
         {
           "leadMinutes": 110,
-          "validTime": "2026-12-08T02:06:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/radar_only_110.png",
-          "validPixels": 16429,
+          "validTime": "2026-12-08T04:51:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/radar_only_110.png",
+          "validPixels": 15008,
           "modelWeight": 0.0,
           "radarWeight": 1.0
         },
         {
           "leadMinutes": 120,
-          "validTime": "2026-12-08T02:16:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/radar_only_120.png",
-          "validPixels": 16476,
+          "validTime": "2026-12-08T05:01:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/radar_only_120.png",
+          "validPixels": 14926,
           "modelWeight": 0.0,
           "radarWeight": 1.0
         }
@@ -453,105 +598,105 @@
       "frames": [
         {
           "leadMinutes": 0,
-          "validTime": "2026-12-08T00:16:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/spread_000.png",
-          "validPixels": 17677,
+          "validTime": "2026-12-08T03:01:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/spread_000.png",
+          "validPixels": 19329,
           "modelWeight": null,
           "radarWeight": null
         },
         {
           "leadMinutes": 10,
-          "validTime": "2026-12-08T00:26:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/spread_010.png",
-          "validPixels": 14943,
+          "validTime": "2026-12-08T03:11:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/spread_010.png",
+          "validPixels": 16017,
           "modelWeight": null,
           "radarWeight": null
         },
         {
           "leadMinutes": 20,
-          "validTime": "2026-12-08T00:36:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/spread_020.png",
-          "validPixels": 15054,
+          "validTime": "2026-12-08T03:21:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/spread_020.png",
+          "validPixels": 15912,
           "modelWeight": null,
           "radarWeight": null
         },
         {
           "leadMinutes": 30,
-          "validTime": "2026-12-08T00:46:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/spread_030.png",
-          "validPixels": 15314,
+          "validTime": "2026-12-08T03:31:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/spread_030.png",
+          "validPixels": 15826,
           "modelWeight": null,
           "radarWeight": null
         },
         {
           "leadMinutes": 40,
-          "validTime": "2026-12-08T00:56:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/spread_040.png",
-          "validPixels": 15403,
+          "validTime": "2026-12-08T03:41:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/spread_040.png",
+          "validPixels": 15668,
           "modelWeight": null,
           "radarWeight": null
         },
         {
           "leadMinutes": 50,
-          "validTime": "2026-12-08T01:06:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/spread_050.png",
-          "validPixels": 15579,
+          "validTime": "2026-12-08T03:51:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/spread_050.png",
+          "validPixels": 15543,
           "modelWeight": null,
           "radarWeight": null
         },
         {
           "leadMinutes": 60,
-          "validTime": "2026-12-08T01:16:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/spread_060.png",
-          "validPixels": 15699,
+          "validTime": "2026-12-08T04:01:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/spread_060.png",
+          "validPixels": 15474,
           "modelWeight": null,
           "radarWeight": null
         },
         {
           "leadMinutes": 70,
-          "validTime": "2026-12-08T01:26:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/spread_070.png",
-          "validPixels": 15887,
+          "validTime": "2026-12-08T04:11:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/spread_070.png",
+          "validPixels": 15384,
           "modelWeight": null,
           "radarWeight": null
         },
         {
           "leadMinutes": 80,
-          "validTime": "2026-12-08T01:36:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/spread_080.png",
-          "validPixels": 15980,
+          "validTime": "2026-12-08T04:21:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/spread_080.png",
+          "validPixels": 15289,
           "modelWeight": null,
           "radarWeight": null
         },
         {
           "leadMinutes": 90,
-          "validTime": "2026-12-08T01:46:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/spread_090.png",
-          "validPixels": 16164,
+          "validTime": "2026-12-08T04:31:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/spread_090.png",
+          "validPixels": 15232,
           "modelWeight": null,
           "radarWeight": null
         },
         {
           "leadMinutes": 100,
-          "validTime": "2026-12-08T01:56:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/spread_100.png",
-          "validPixels": 16287,
+          "validTime": "2026-12-08T04:41:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/spread_100.png",
+          "validPixels": 15136,
           "modelWeight": null,
           "radarWeight": null
         },
         {
           "leadMinutes": 110,
-          "validTime": "2026-12-08T02:06:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/spread_110.png",
-          "validPixels": 16417,
+          "validTime": "2026-12-08T04:51:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/spread_110.png",
+          "validPixels": 15000,
           "modelWeight": null,
           "radarWeight": null
         },
         {
           "leadMinutes": 120,
-          "validTime": "2026-12-08T02:16:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/spread_120.png",
-          "validPixels": 16469,
+          "validTime": "2026-12-08T05:01:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/spread_120.png",
+          "validPixels": 14917,
           "modelWeight": null,
           "radarWeight": null
         }
@@ -586,104 +731,104 @@
       "frames": [
         {
           "leadMinutes": 0,
-          "validTime": "2026-12-08T00:16:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/wrf_mean_000.png",
+          "validTime": "2026-12-08T03:01:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/wrf_mean_000.png",
           "validPixels": 140919,
           "modelWeight": 1.0,
           "radarWeight": 0.0
         },
         {
           "leadMinutes": 10,
-          "validTime": "2026-12-08T00:26:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/wrf_mean_010.png",
+          "validTime": "2026-12-08T03:11:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/wrf_mean_010.png",
           "validPixels": 140919,
           "modelWeight": 1.0,
           "radarWeight": 0.0
         },
         {
           "leadMinutes": 20,
-          "validTime": "2026-12-08T00:36:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/wrf_mean_020.png",
+          "validTime": "2026-12-08T03:21:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/wrf_mean_020.png",
           "validPixels": 140919,
           "modelWeight": 1.0,
           "radarWeight": 0.0
         },
         {
           "leadMinutes": 30,
-          "validTime": "2026-12-08T00:46:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/wrf_mean_030.png",
+          "validTime": "2026-12-08T03:31:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/wrf_mean_030.png",
           "validPixels": 140919,
           "modelWeight": 1.0,
           "radarWeight": 0.0
         },
         {
           "leadMinutes": 40,
-          "validTime": "2026-12-08T00:56:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/wrf_mean_040.png",
+          "validTime": "2026-12-08T03:41:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/wrf_mean_040.png",
           "validPixels": 140919,
           "modelWeight": 1.0,
           "radarWeight": 0.0
         },
         {
           "leadMinutes": 50,
-          "validTime": "2026-12-08T01:06:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/wrf_mean_050.png",
+          "validTime": "2026-12-08T03:51:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/wrf_mean_050.png",
           "validPixels": 140919,
           "modelWeight": 1.0,
           "radarWeight": 0.0
         },
         {
           "leadMinutes": 60,
-          "validTime": "2026-12-08T01:16:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/wrf_mean_060.png",
+          "validTime": "2026-12-08T04:01:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/wrf_mean_060.png",
           "validPixels": 140919,
           "modelWeight": 1.0,
           "radarWeight": 0.0
         },
         {
           "leadMinutes": 70,
-          "validTime": "2026-12-08T01:26:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/wrf_mean_070.png",
+          "validTime": "2026-12-08T04:11:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/wrf_mean_070.png",
           "validPixels": 140919,
           "modelWeight": 1.0,
           "radarWeight": 0.0
         },
         {
           "leadMinutes": 80,
-          "validTime": "2026-12-08T01:36:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/wrf_mean_080.png",
+          "validTime": "2026-12-08T04:21:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/wrf_mean_080.png",
           "validPixels": 140919,
           "modelWeight": 1.0,
           "radarWeight": 0.0
         },
         {
           "leadMinutes": 90,
-          "validTime": "2026-12-08T01:46:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/wrf_mean_090.png",
+          "validTime": "2026-12-08T04:31:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/wrf_mean_090.png",
           "validPixels": 140919,
           "modelWeight": 1.0,
           "radarWeight": 0.0
         },
         {
           "leadMinutes": 100,
-          "validTime": "2026-12-08T01:56:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/wrf_mean_100.png",
+          "validTime": "2026-12-08T04:41:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/wrf_mean_100.png",
           "validPixels": 140919,
           "modelWeight": 1.0,
           "radarWeight": 0.0
         },
         {
           "leadMinutes": 110,
-          "validTime": "2026-12-08T02:06:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/wrf_mean_110.png",
+          "validTime": "2026-12-08T04:51:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/wrf_mean_110.png",
           "validPixels": 140919,
           "modelWeight": 1.0,
           "radarWeight": 0.0
         },
         {
           "leadMinutes": 120,
-          "validTime": "2026-12-08T02:16:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/wrf_mean_120.png",
+          "validTime": "2026-12-08T05:01:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/wrf_mean_120.png",
           "validPixels": 140919,
           "modelWeight": 1.0,
           "radarWeight": 0.0
@@ -694,7 +839,7 @@
     {
       "id": "ecmwf4km",
       "label": "Radar + WRF ECMWF 4 km",
-      "description": "Model cycle 2026-12-07T00:00:00Z",
+      "description": "Model cycle 2026-12-07T12:00:00Z",
       "units": "mm/h",
       "levels": [
         0.1,
@@ -719,105 +864,105 @@
       "frames": [
         {
           "leadMinutes": 0,
-          "validTime": "2026-12-08T00:16:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/ecmwf4km_000.png",
-          "validPixels": 17677,
+          "validTime": "2026-12-08T03:01:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/ecmwf4km_000.png",
+          "validPixels": 19329,
           "modelWeight": 0.0,
           "radarWeight": 1.0
         },
         {
           "leadMinutes": 10,
-          "validTime": "2026-12-08T00:26:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/ecmwf4km_010.png",
-          "validPixels": 14943,
+          "validTime": "2026-12-08T03:11:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/ecmwf4km_010.png",
+          "validPixels": 16017,
           "modelWeight": 0.0,
           "radarWeight": 1.0
         },
         {
           "leadMinutes": 20,
-          "validTime": "2026-12-08T00:36:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/ecmwf4km_020.png",
-          "validPixels": 15054,
+          "validTime": "2026-12-08T03:21:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/ecmwf4km_020.png",
+          "validPixels": 15912,
           "modelWeight": 0.0,
           "radarWeight": 1.0
         },
         {
           "leadMinutes": 30,
-          "validTime": "2026-12-08T00:46:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/ecmwf4km_030.png",
-          "validPixels": 15314,
+          "validTime": "2026-12-08T03:31:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/ecmwf4km_030.png",
+          "validPixels": 15826,
           "modelWeight": 0.0,
           "radarWeight": 1.0
         },
         {
           "leadMinutes": 40,
-          "validTime": "2026-12-08T00:56:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/ecmwf4km_040.png",
-          "validPixels": 15403,
+          "validTime": "2026-12-08T03:41:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/ecmwf4km_040.png",
+          "validPixels": 15668,
           "modelWeight": 0.0,
           "radarWeight": 1.0
         },
         {
           "leadMinutes": 50,
-          "validTime": "2026-12-08T01:06:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/ecmwf4km_050.png",
-          "validPixels": 15579,
+          "validTime": "2026-12-08T03:51:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/ecmwf4km_050.png",
+          "validPixels": 15543,
           "modelWeight": 0.0,
           "radarWeight": 1.0
         },
         {
           "leadMinutes": 60,
-          "validTime": "2026-12-08T01:16:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/ecmwf4km_060.png",
-          "validPixels": 15699,
+          "validTime": "2026-12-08T04:01:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/ecmwf4km_060.png",
+          "validPixels": 15474,
           "modelWeight": 0.0,
           "radarWeight": 1.0
         },
         {
           "leadMinutes": 70,
-          "validTime": "2026-12-08T01:26:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/ecmwf4km_070.png",
-          "validPixels": 15887,
+          "validTime": "2026-12-08T04:11:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/ecmwf4km_070.png",
+          "validPixels": 15384,
           "modelWeight": 0.08333333333333333,
           "radarWeight": 0.9166666666666666
         },
         {
           "leadMinutes": 80,
-          "validTime": "2026-12-08T01:36:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/ecmwf4km_080.png",
-          "validPixels": 15980,
+          "validTime": "2026-12-08T04:21:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/ecmwf4km_080.png",
+          "validPixels": 15289,
           "modelWeight": 0.16666666666666666,
           "radarWeight": 0.8333333333333334
         },
         {
           "leadMinutes": 90,
-          "validTime": "2026-12-08T01:46:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/ecmwf4km_090.png",
-          "validPixels": 16165,
+          "validTime": "2026-12-08T04:31:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/ecmwf4km_090.png",
+          "validPixels": 15233,
           "modelWeight": 0.25,
           "radarWeight": 0.75
         },
         {
           "leadMinutes": 100,
-          "validTime": "2026-12-08T01:56:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/ecmwf4km_100.png",
-          "validPixels": 16289,
+          "validTime": "2026-12-08T04:41:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/ecmwf4km_100.png",
+          "validPixels": 15141,
           "modelWeight": 0.3333333333333333,
           "radarWeight": 0.6666666666666667
         },
         {
           "leadMinutes": 110,
-          "validTime": "2026-12-08T02:06:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/ecmwf4km_110.png",
-          "validPixels": 16429,
+          "validTime": "2026-12-08T04:51:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/ecmwf4km_110.png",
+          "validPixels": 15008,
           "modelWeight": 0.4166666666666667,
           "radarWeight": 0.5833333333333333
         },
         {
           "leadMinutes": 120,
-          "validTime": "2026-12-08T02:16:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/ecmwf4km_120.png",
-          "validPixels": 16476,
+          "validTime": "2026-12-08T05:01:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/ecmwf4km_120.png",
+          "validPixels": 14926,
           "modelWeight": 0.5,
           "radarWeight": 0.5
         }
@@ -852,105 +997,105 @@
       "frames": [
         {
           "leadMinutes": 0,
-          "validTime": "2026-12-08T00:16:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/ecmwf8km_000.png",
-          "validPixels": 17677,
+          "validTime": "2026-12-08T03:01:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/ecmwf8km_000.png",
+          "validPixels": 19329,
           "modelWeight": 0.0,
           "radarWeight": 1.0
         },
         {
           "leadMinutes": 10,
-          "validTime": "2026-12-08T00:26:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/ecmwf8km_010.png",
-          "validPixels": 14943,
+          "validTime": "2026-12-08T03:11:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/ecmwf8km_010.png",
+          "validPixels": 16017,
           "modelWeight": 0.0,
           "radarWeight": 1.0
         },
         {
           "leadMinutes": 20,
-          "validTime": "2026-12-08T00:36:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/ecmwf8km_020.png",
-          "validPixels": 15054,
+          "validTime": "2026-12-08T03:21:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/ecmwf8km_020.png",
+          "validPixels": 15912,
           "modelWeight": 0.0,
           "radarWeight": 1.0
         },
         {
           "leadMinutes": 30,
-          "validTime": "2026-12-08T00:46:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/ecmwf8km_030.png",
-          "validPixels": 15314,
+          "validTime": "2026-12-08T03:31:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/ecmwf8km_030.png",
+          "validPixels": 15826,
           "modelWeight": 0.0,
           "radarWeight": 1.0
         },
         {
           "leadMinutes": 40,
-          "validTime": "2026-12-08T00:56:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/ecmwf8km_040.png",
-          "validPixels": 15403,
+          "validTime": "2026-12-08T03:41:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/ecmwf8km_040.png",
+          "validPixels": 15668,
           "modelWeight": 0.0,
           "radarWeight": 1.0
         },
         {
           "leadMinutes": 50,
-          "validTime": "2026-12-08T01:06:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/ecmwf8km_050.png",
-          "validPixels": 15579,
+          "validTime": "2026-12-08T03:51:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/ecmwf8km_050.png",
+          "validPixels": 15543,
           "modelWeight": 0.0,
           "radarWeight": 1.0
         },
         {
           "leadMinutes": 60,
-          "validTime": "2026-12-08T01:16:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/ecmwf8km_060.png",
-          "validPixels": 15699,
+          "validTime": "2026-12-08T04:01:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/ecmwf8km_060.png",
+          "validPixels": 15474,
           "modelWeight": 0.0,
           "radarWeight": 1.0
         },
         {
           "leadMinutes": 70,
-          "validTime": "2026-12-08T01:26:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/ecmwf8km_070.png",
-          "validPixels": 15887,
+          "validTime": "2026-12-08T04:11:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/ecmwf8km_070.png",
+          "validPixels": 15384,
           "modelWeight": 0.08333333333333333,
           "radarWeight": 0.9166666666666666
         },
         {
           "leadMinutes": 80,
-          "validTime": "2026-12-08T01:36:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/ecmwf8km_080.png",
-          "validPixels": 15980,
+          "validTime": "2026-12-08T04:21:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/ecmwf8km_080.png",
+          "validPixels": 15289,
           "modelWeight": 0.16666666666666666,
           "radarWeight": 0.8333333333333334
         },
         {
           "leadMinutes": 90,
-          "validTime": "2026-12-08T01:46:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/ecmwf8km_090.png",
-          "validPixels": 16164,
+          "validTime": "2026-12-08T04:31:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/ecmwf8km_090.png",
+          "validPixels": 15232,
           "modelWeight": 0.25,
           "radarWeight": 0.75
         },
         {
           "leadMinutes": 100,
-          "validTime": "2026-12-08T01:56:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/ecmwf8km_100.png",
-          "validPixels": 16287,
+          "validTime": "2026-12-08T04:41:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/ecmwf8km_100.png",
+          "validPixels": 15136,
           "modelWeight": 0.3333333333333333,
           "radarWeight": 0.6666666666666667
         },
         {
           "leadMinutes": 110,
-          "validTime": "2026-12-08T02:06:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/ecmwf8km_110.png",
-          "validPixels": 16417,
+          "validTime": "2026-12-08T04:51:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/ecmwf8km_110.png",
+          "validPixels": 15000,
           "modelWeight": 0.4166666666666667,
           "radarWeight": 0.5833333333333333
         },
         {
           "leadMinutes": 120,
-          "validTime": "2026-12-08T02:16:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/ecmwf8km_120.png",
-          "validPixels": 16469,
+          "validTime": "2026-12-08T05:01:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/ecmwf8km_120.png",
+          "validPixels": 14917,
           "modelWeight": 0.5,
           "radarWeight": 0.5
         }
@@ -985,105 +1130,105 @@
       "frames": [
         {
           "leadMinutes": 0,
-          "validTime": "2026-12-08T00:16:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/gfs4km_000.png",
-          "validPixels": 17677,
+          "validTime": "2026-12-08T03:01:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/gfs4km_000.png",
+          "validPixels": 19329,
           "modelWeight": 0.0,
           "radarWeight": 1.0
         },
         {
           "leadMinutes": 10,
-          "validTime": "2026-12-08T00:26:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/gfs4km_010.png",
-          "validPixels": 14943,
+          "validTime": "2026-12-08T03:11:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/gfs4km_010.png",
+          "validPixels": 16017,
           "modelWeight": 0.0,
           "radarWeight": 1.0
         },
         {
           "leadMinutes": 20,
-          "validTime": "2026-12-08T00:36:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/gfs4km_020.png",
-          "validPixels": 15054,
+          "validTime": "2026-12-08T03:21:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/gfs4km_020.png",
+          "validPixels": 15912,
           "modelWeight": 0.0,
           "radarWeight": 1.0
         },
         {
           "leadMinutes": 30,
-          "validTime": "2026-12-08T00:46:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/gfs4km_030.png",
-          "validPixels": 15314,
+          "validTime": "2026-12-08T03:31:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/gfs4km_030.png",
+          "validPixels": 15826,
           "modelWeight": 0.0,
           "radarWeight": 1.0
         },
         {
           "leadMinutes": 40,
-          "validTime": "2026-12-08T00:56:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/gfs4km_040.png",
-          "validPixels": 15403,
+          "validTime": "2026-12-08T03:41:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/gfs4km_040.png",
+          "validPixels": 15668,
           "modelWeight": 0.0,
           "radarWeight": 1.0
         },
         {
           "leadMinutes": 50,
-          "validTime": "2026-12-08T01:06:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/gfs4km_050.png",
-          "validPixels": 15579,
+          "validTime": "2026-12-08T03:51:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/gfs4km_050.png",
+          "validPixels": 15543,
           "modelWeight": 0.0,
           "radarWeight": 1.0
         },
         {
           "leadMinutes": 60,
-          "validTime": "2026-12-08T01:16:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/gfs4km_060.png",
-          "validPixels": 15699,
+          "validTime": "2026-12-08T04:01:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/gfs4km_060.png",
+          "validPixels": 15474,
           "modelWeight": 0.0,
           "radarWeight": 1.0
         },
         {
           "leadMinutes": 70,
-          "validTime": "2026-12-08T01:26:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/gfs4km_070.png",
-          "validPixels": 15887,
+          "validTime": "2026-12-08T04:11:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/gfs4km_070.png",
+          "validPixels": 15384,
           "modelWeight": 0.08333333333333333,
           "radarWeight": 0.9166666666666666
         },
         {
           "leadMinutes": 80,
-          "validTime": "2026-12-08T01:36:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/gfs4km_080.png",
-          "validPixels": 15980,
+          "validTime": "2026-12-08T04:21:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/gfs4km_080.png",
+          "validPixels": 15289,
           "modelWeight": 0.16666666666666666,
           "radarWeight": 0.8333333333333334
         },
         {
           "leadMinutes": 90,
-          "validTime": "2026-12-08T01:46:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/gfs4km_090.png",
-          "validPixels": 16165,
+          "validTime": "2026-12-08T04:31:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/gfs4km_090.png",
+          "validPixels": 15233,
           "modelWeight": 0.25,
           "radarWeight": 0.75
         },
         {
           "leadMinutes": 100,
-          "validTime": "2026-12-08T01:56:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/gfs4km_100.png",
-          "validPixels": 16289,
+          "validTime": "2026-12-08T04:41:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/gfs4km_100.png",
+          "validPixels": 15141,
           "modelWeight": 0.3333333333333333,
           "radarWeight": 0.6666666666666667
         },
         {
           "leadMinutes": 110,
-          "validTime": "2026-12-08T02:06:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/gfs4km_110.png",
-          "validPixels": 16429,
+          "validTime": "2026-12-08T04:51:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/gfs4km_110.png",
+          "validPixels": 15008,
           "modelWeight": 0.4166666666666667,
           "radarWeight": 0.5833333333333333
         },
         {
           "leadMinutes": 120,
-          "validTime": "2026-12-08T02:16:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/gfs4km_120.png",
-          "validPixels": 16476,
+          "validTime": "2026-12-08T05:01:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/gfs4km_120.png",
+          "validPixels": 14926,
           "modelWeight": 0.5,
           "radarWeight": 0.5
         }
@@ -1093,7 +1238,7 @@
     {
       "id": "gfs8km",
       "label": "Radar + WRF GFS 8 km",
-      "description": "Model cycle 2026-12-07T06:00:00Z",
+      "description": "Model cycle 2026-12-07T12:00:00Z",
       "units": "mm/h",
       "levels": [
         0.1,
@@ -1118,105 +1263,105 @@
       "frames": [
         {
           "leadMinutes": 0,
-          "validTime": "2026-12-08T00:16:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/gfs8km_000.png",
-          "validPixels": 17677,
+          "validTime": "2026-12-08T03:01:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/gfs8km_000.png",
+          "validPixels": 19329,
           "modelWeight": 0.0,
           "radarWeight": 1.0
         },
         {
           "leadMinutes": 10,
-          "validTime": "2026-12-08T00:26:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/gfs8km_010.png",
-          "validPixels": 14943,
+          "validTime": "2026-12-08T03:11:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/gfs8km_010.png",
+          "validPixels": 16017,
           "modelWeight": 0.0,
           "radarWeight": 1.0
         },
         {
           "leadMinutes": 20,
-          "validTime": "2026-12-08T00:36:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/gfs8km_020.png",
-          "validPixels": 15054,
+          "validTime": "2026-12-08T03:21:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/gfs8km_020.png",
+          "validPixels": 15912,
           "modelWeight": 0.0,
           "radarWeight": 1.0
         },
         {
           "leadMinutes": 30,
-          "validTime": "2026-12-08T00:46:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/gfs8km_030.png",
-          "validPixels": 15314,
+          "validTime": "2026-12-08T03:31:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/gfs8km_030.png",
+          "validPixels": 15826,
           "modelWeight": 0.0,
           "radarWeight": 1.0
         },
         {
           "leadMinutes": 40,
-          "validTime": "2026-12-08T00:56:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/gfs8km_040.png",
-          "validPixels": 15403,
+          "validTime": "2026-12-08T03:41:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/gfs8km_040.png",
+          "validPixels": 15668,
           "modelWeight": 0.0,
           "radarWeight": 1.0
         },
         {
           "leadMinutes": 50,
-          "validTime": "2026-12-08T01:06:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/gfs8km_050.png",
-          "validPixels": 15579,
+          "validTime": "2026-12-08T03:51:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/gfs8km_050.png",
+          "validPixels": 15543,
           "modelWeight": 0.0,
           "radarWeight": 1.0
         },
         {
           "leadMinutes": 60,
-          "validTime": "2026-12-08T01:16:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/gfs8km_060.png",
-          "validPixels": 15699,
+          "validTime": "2026-12-08T04:01:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/gfs8km_060.png",
+          "validPixels": 15474,
           "modelWeight": 0.0,
           "radarWeight": 1.0
         },
         {
           "leadMinutes": 70,
-          "validTime": "2026-12-08T01:26:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/gfs8km_070.png",
-          "validPixels": 15887,
+          "validTime": "2026-12-08T04:11:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/gfs8km_070.png",
+          "validPixels": 15384,
           "modelWeight": 0.08333333333333333,
           "radarWeight": 0.9166666666666666
         },
         {
           "leadMinutes": 80,
-          "validTime": "2026-12-08T01:36:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/gfs8km_080.png",
-          "validPixels": 15980,
+          "validTime": "2026-12-08T04:21:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/gfs8km_080.png",
+          "validPixels": 15289,
           "modelWeight": 0.16666666666666666,
           "radarWeight": 0.8333333333333334
         },
         {
           "leadMinutes": 90,
-          "validTime": "2026-12-08T01:46:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/gfs8km_090.png",
-          "validPixels": 16164,
+          "validTime": "2026-12-08T04:31:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/gfs8km_090.png",
+          "validPixels": 15232,
           "modelWeight": 0.25,
           "radarWeight": 0.75
         },
         {
           "leadMinutes": 100,
-          "validTime": "2026-12-08T01:56:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/gfs8km_100.png",
-          "validPixels": 16287,
+          "validTime": "2026-12-08T04:41:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/gfs8km_100.png",
+          "validPixels": 15136,
           "modelWeight": 0.3333333333333333,
           "radarWeight": 0.6666666666666667
         },
         {
           "leadMinutes": 110,
-          "validTime": "2026-12-08T02:06:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/gfs8km_110.png",
-          "validPixels": 16417,
+          "validTime": "2026-12-08T04:51:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/gfs8km_110.png",
+          "validPixels": 15000,
           "modelWeight": 0.4166666666666667,
           "radarWeight": 0.5833333333333333
         },
         {
           "leadMinutes": 120,
-          "validTime": "2026-12-08T02:16:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/gfs8km_120.png",
-          "validPixels": 16469,
+          "validTime": "2026-12-08T05:01:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/gfs8km_120.png",
+          "validPixels": 14917,
           "modelWeight": 0.5,
           "radarWeight": 0.5
         }
@@ -1251,105 +1396,105 @@
       "frames": [
         {
           "leadMinutes": 0,
-          "validTime": "2026-12-08T00:16:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/ukmo4km_000.png",
-          "validPixels": 17677,
+          "validTime": "2026-12-08T03:01:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/ukmo4km_000.png",
+          "validPixels": 19329,
           "modelWeight": 0.0,
           "radarWeight": 1.0
         },
         {
           "leadMinutes": 10,
-          "validTime": "2026-12-08T00:26:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/ukmo4km_010.png",
-          "validPixels": 14943,
+          "validTime": "2026-12-08T03:11:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/ukmo4km_010.png",
+          "validPixels": 16017,
           "modelWeight": 0.0,
           "radarWeight": 1.0
         },
         {
           "leadMinutes": 20,
-          "validTime": "2026-12-08T00:36:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/ukmo4km_020.png",
-          "validPixels": 15054,
+          "validTime": "2026-12-08T03:21:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/ukmo4km_020.png",
+          "validPixels": 15912,
           "modelWeight": 0.0,
           "radarWeight": 1.0
         },
         {
           "leadMinutes": 30,
-          "validTime": "2026-12-08T00:46:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/ukmo4km_030.png",
-          "validPixels": 15314,
+          "validTime": "2026-12-08T03:31:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/ukmo4km_030.png",
+          "validPixels": 15826,
           "modelWeight": 0.0,
           "radarWeight": 1.0
         },
         {
           "leadMinutes": 40,
-          "validTime": "2026-12-08T00:56:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/ukmo4km_040.png",
-          "validPixels": 15403,
+          "validTime": "2026-12-08T03:41:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/ukmo4km_040.png",
+          "validPixels": 15668,
           "modelWeight": 0.0,
           "radarWeight": 1.0
         },
         {
           "leadMinutes": 50,
-          "validTime": "2026-12-08T01:06:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/ukmo4km_050.png",
-          "validPixels": 15579,
+          "validTime": "2026-12-08T03:51:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/ukmo4km_050.png",
+          "validPixels": 15543,
           "modelWeight": 0.0,
           "radarWeight": 1.0
         },
         {
           "leadMinutes": 60,
-          "validTime": "2026-12-08T01:16:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/ukmo4km_060.png",
-          "validPixels": 15699,
+          "validTime": "2026-12-08T04:01:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/ukmo4km_060.png",
+          "validPixels": 15474,
           "modelWeight": 0.0,
           "radarWeight": 1.0
         },
         {
           "leadMinutes": 70,
-          "validTime": "2026-12-08T01:26:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/ukmo4km_070.png",
-          "validPixels": 15887,
+          "validTime": "2026-12-08T04:11:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/ukmo4km_070.png",
+          "validPixels": 15384,
           "modelWeight": 0.08333333333333333,
           "radarWeight": 0.9166666666666666
         },
         {
           "leadMinutes": 80,
-          "validTime": "2026-12-08T01:36:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/ukmo4km_080.png",
-          "validPixels": 15980,
+          "validTime": "2026-12-08T04:21:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/ukmo4km_080.png",
+          "validPixels": 15289,
           "modelWeight": 0.16666666666666666,
           "radarWeight": 0.8333333333333334
         },
         {
           "leadMinutes": 90,
-          "validTime": "2026-12-08T01:46:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/ukmo4km_090.png",
-          "validPixels": 16165,
+          "validTime": "2026-12-08T04:31:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/ukmo4km_090.png",
+          "validPixels": 15233,
           "modelWeight": 0.25,
           "radarWeight": 0.75
         },
         {
           "leadMinutes": 100,
-          "validTime": "2026-12-08T01:56:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/ukmo4km_100.png",
-          "validPixels": 16289,
+          "validTime": "2026-12-08T04:41:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/ukmo4km_100.png",
+          "validPixels": 15141,
           "modelWeight": 0.3333333333333333,
           "radarWeight": 0.6666666666666667
         },
         {
           "leadMinutes": 110,
-          "validTime": "2026-12-08T02:06:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/ukmo4km_110.png",
-          "validPixels": 16429,
+          "validTime": "2026-12-08T04:51:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/ukmo4km_110.png",
+          "validPixels": 15008,
           "modelWeight": 0.4166666666666667,
           "radarWeight": 0.5833333333333333
         },
         {
           "leadMinutes": 120,
-          "validTime": "2026-12-08T02:16:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/ukmo4km_120.png",
-          "validPixels": 16476,
+          "validTime": "2026-12-08T05:01:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/ukmo4km_120.png",
+          "validPixels": 14926,
           "modelWeight": 0.5,
           "radarWeight": 0.5
         }
@@ -1384,110 +1529,648 @@
       "frames": [
         {
           "leadMinutes": 0,
-          "validTime": "2026-12-08T00:16:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/ukmo8km_000.png",
-          "validPixels": 17677,
+          "validTime": "2026-12-08T03:01:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/ukmo8km_000.png",
+          "validPixels": 19329,
           "modelWeight": 0.0,
           "radarWeight": 1.0
         },
         {
           "leadMinutes": 10,
-          "validTime": "2026-12-08T00:26:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/ukmo8km_010.png",
-          "validPixels": 14943,
+          "validTime": "2026-12-08T03:11:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/ukmo8km_010.png",
+          "validPixels": 16017,
           "modelWeight": 0.0,
           "radarWeight": 1.0
         },
         {
           "leadMinutes": 20,
-          "validTime": "2026-12-08T00:36:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/ukmo8km_020.png",
-          "validPixels": 15054,
+          "validTime": "2026-12-08T03:21:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/ukmo8km_020.png",
+          "validPixels": 15912,
           "modelWeight": 0.0,
           "radarWeight": 1.0
         },
         {
           "leadMinutes": 30,
-          "validTime": "2026-12-08T00:46:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/ukmo8km_030.png",
-          "validPixels": 15314,
+          "validTime": "2026-12-08T03:31:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/ukmo8km_030.png",
+          "validPixels": 15826,
           "modelWeight": 0.0,
           "radarWeight": 1.0
         },
         {
           "leadMinutes": 40,
-          "validTime": "2026-12-08T00:56:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/ukmo8km_040.png",
-          "validPixels": 15403,
+          "validTime": "2026-12-08T03:41:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/ukmo8km_040.png",
+          "validPixels": 15668,
           "modelWeight": 0.0,
           "radarWeight": 1.0
         },
         {
           "leadMinutes": 50,
-          "validTime": "2026-12-08T01:06:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/ukmo8km_050.png",
-          "validPixels": 15579,
+          "validTime": "2026-12-08T03:51:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/ukmo8km_050.png",
+          "validPixels": 15543,
           "modelWeight": 0.0,
           "radarWeight": 1.0
         },
         {
           "leadMinutes": 60,
-          "validTime": "2026-12-08T01:16:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/ukmo8km_060.png",
-          "validPixels": 15699,
+          "validTime": "2026-12-08T04:01:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/ukmo8km_060.png",
+          "validPixels": 15474,
           "modelWeight": 0.0,
           "radarWeight": 1.0
         },
         {
           "leadMinutes": 70,
-          "validTime": "2026-12-08T01:26:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/ukmo8km_070.png",
-          "validPixels": 15887,
+          "validTime": "2026-12-08T04:11:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/ukmo8km_070.png",
+          "validPixels": 15384,
           "modelWeight": 0.08333333333333333,
           "radarWeight": 0.9166666666666666
         },
         {
           "leadMinutes": 80,
-          "validTime": "2026-12-08T01:36:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/ukmo8km_080.png",
-          "validPixels": 15980,
+          "validTime": "2026-12-08T04:21:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/ukmo8km_080.png",
+          "validPixels": 15289,
           "modelWeight": 0.16666666666666666,
           "radarWeight": 0.8333333333333334
         },
         {
           "leadMinutes": 90,
-          "validTime": "2026-12-08T01:46:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/ukmo8km_090.png",
-          "validPixels": 16164,
+          "validTime": "2026-12-08T04:31:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/ukmo8km_090.png",
+          "validPixels": 15232,
           "modelWeight": 0.25,
           "radarWeight": 0.75
         },
         {
           "leadMinutes": 100,
-          "validTime": "2026-12-08T01:56:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/ukmo8km_100.png",
-          "validPixels": 16287,
+          "validTime": "2026-12-08T04:41:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/ukmo8km_100.png",
+          "validPixels": 15136,
           "modelWeight": 0.3333333333333333,
           "radarWeight": 0.6666666666666667
         },
         {
           "leadMinutes": 110,
-          "validTime": "2026-12-08T02:06:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/ukmo8km_110.png",
-          "validPixels": 16417,
+          "validTime": "2026-12-08T04:51:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/ukmo8km_110.png",
+          "validPixels": 15000,
           "modelWeight": 0.4166666666666667,
           "radarWeight": 0.5833333333333333
         },
         {
           "leadMinutes": 120,
-          "validTime": "2026-12-08T02:16:00Z",
-          "image": "runs/20261208T002602Z_67d25acb/ukmo8km_120.png",
-          "validPixels": 16469,
+          "validTime": "2026-12-08T05:01:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/ukmo8km_120.png",
+          "validPixels": 14917,
           "modelWeight": 0.5,
           "radarWeight": 0.5
         }
       ],
       "source": "blend"
+    },
+    {
+      "id": "terrain_mean",
+      "label": "Terrain-adjusted radar (experimental)",
+      "description": "Radar motion retained; moisture-aware 10/100 m WRF terrain response, bounded 0.5x-2x",
+      "units": "mm/h",
+      "levels": [
+        0.1,
+        0.5,
+        1,
+        2,
+        5,
+        10,
+        20,
+        50
+      ],
+      "colors": [
+        "#91cfff",
+        "#369cf0",
+        "#2066d6",
+        "#29b567",
+        "#e4d635",
+        "#f49b27",
+        "#e44735",
+        "#ae2987"
+      ],
+      "frames": [
+        {
+          "leadMinutes": 0,
+          "validTime": "2026-12-08T03:01:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/terrain_mean_000.png",
+          "validPixels": 19329,
+          "modelWeight": null,
+          "radarWeight": null
+        },
+        {
+          "leadMinutes": 10,
+          "validTime": "2026-12-08T03:11:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/terrain_mean_010.png",
+          "validPixels": 16014,
+          "modelWeight": null,
+          "radarWeight": null
+        },
+        {
+          "leadMinutes": 20,
+          "validTime": "2026-12-08T03:21:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/terrain_mean_020.png",
+          "validPixels": 15909,
+          "modelWeight": null,
+          "radarWeight": null
+        },
+        {
+          "leadMinutes": 30,
+          "validTime": "2026-12-08T03:31:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/terrain_mean_030.png",
+          "validPixels": 15823,
+          "modelWeight": null,
+          "radarWeight": null
+        },
+        {
+          "leadMinutes": 40,
+          "validTime": "2026-12-08T03:41:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/terrain_mean_040.png",
+          "validPixels": 15665,
+          "modelWeight": null,
+          "radarWeight": null
+        },
+        {
+          "leadMinutes": 50,
+          "validTime": "2026-12-08T03:51:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/terrain_mean_050.png",
+          "validPixels": 15540,
+          "modelWeight": null,
+          "radarWeight": null
+        },
+        {
+          "leadMinutes": 60,
+          "validTime": "2026-12-08T04:01:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/terrain_mean_060.png",
+          "validPixels": 15471,
+          "modelWeight": null,
+          "radarWeight": null
+        },
+        {
+          "leadMinutes": 70,
+          "validTime": "2026-12-08T04:11:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/terrain_mean_070.png",
+          "validPixels": 15381,
+          "modelWeight": null,
+          "radarWeight": null
+        },
+        {
+          "leadMinutes": 80,
+          "validTime": "2026-12-08T04:21:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/terrain_mean_080.png",
+          "validPixels": 15286,
+          "modelWeight": null,
+          "radarWeight": null
+        },
+        {
+          "leadMinutes": 90,
+          "validTime": "2026-12-08T04:31:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/terrain_mean_090.png",
+          "validPixels": 15229,
+          "modelWeight": null,
+          "radarWeight": null
+        },
+        {
+          "leadMinutes": 100,
+          "validTime": "2026-12-08T04:41:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/terrain_mean_100.png",
+          "validPixels": 15133,
+          "modelWeight": null,
+          "radarWeight": null
+        },
+        {
+          "leadMinutes": 110,
+          "validTime": "2026-12-08T04:51:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/terrain_mean_110.png",
+          "validPixels": 14997,
+          "modelWeight": null,
+          "radarWeight": null
+        },
+        {
+          "leadMinutes": 120,
+          "validTime": "2026-12-08T05:01:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/terrain_mean_120.png",
+          "validPixels": 14914,
+          "modelWeight": null,
+          "radarWeight": null
+        }
+      ],
+      "source": "terrain"
+    },
+    {
+      "id": "terrain_spread",
+      "label": "Terrain-member spread (experimental)",
+      "description": "Sensitivity to six correlated atmospheric members; not calibrated uncertainty",
+      "units": "mm/h",
+      "levels": [
+        0,
+        0.01,
+        0.05,
+        0.1,
+        0.25,
+        0.5,
+        1,
+        2,
+        5
+      ],
+      "colors": [
+        "#d9d9d9",
+        "#c5e8ff",
+        "#91cfff",
+        "#369cf0",
+        "#2066d6",
+        "#29b567",
+        "#e4d635",
+        "#f49b27",
+        "#e44735"
+      ],
+      "frames": [
+        {
+          "leadMinutes": 0,
+          "validTime": "2026-12-08T03:01:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/terrain_spread_000.png",
+          "validPixels": 19329,
+          "modelWeight": null,
+          "radarWeight": null
+        },
+        {
+          "leadMinutes": 10,
+          "validTime": "2026-12-08T03:11:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/terrain_spread_010.png",
+          "validPixels": 16014,
+          "modelWeight": null,
+          "radarWeight": null
+        },
+        {
+          "leadMinutes": 20,
+          "validTime": "2026-12-08T03:21:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/terrain_spread_020.png",
+          "validPixels": 15909,
+          "modelWeight": null,
+          "radarWeight": null
+        },
+        {
+          "leadMinutes": 30,
+          "validTime": "2026-12-08T03:31:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/terrain_spread_030.png",
+          "validPixels": 15823,
+          "modelWeight": null,
+          "radarWeight": null
+        },
+        {
+          "leadMinutes": 40,
+          "validTime": "2026-12-08T03:41:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/terrain_spread_040.png",
+          "validPixels": 15665,
+          "modelWeight": null,
+          "radarWeight": null
+        },
+        {
+          "leadMinutes": 50,
+          "validTime": "2026-12-08T03:51:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/terrain_spread_050.png",
+          "validPixels": 15540,
+          "modelWeight": null,
+          "radarWeight": null
+        },
+        {
+          "leadMinutes": 60,
+          "validTime": "2026-12-08T04:01:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/terrain_spread_060.png",
+          "validPixels": 15471,
+          "modelWeight": null,
+          "radarWeight": null
+        },
+        {
+          "leadMinutes": 70,
+          "validTime": "2026-12-08T04:11:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/terrain_spread_070.png",
+          "validPixels": 15381,
+          "modelWeight": null,
+          "radarWeight": null
+        },
+        {
+          "leadMinutes": 80,
+          "validTime": "2026-12-08T04:21:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/terrain_spread_080.png",
+          "validPixels": 15286,
+          "modelWeight": null,
+          "radarWeight": null
+        },
+        {
+          "leadMinutes": 90,
+          "validTime": "2026-12-08T04:31:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/terrain_spread_090.png",
+          "validPixels": 15229,
+          "modelWeight": null,
+          "radarWeight": null
+        },
+        {
+          "leadMinutes": 100,
+          "validTime": "2026-12-08T04:41:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/terrain_spread_100.png",
+          "validPixels": 15133,
+          "modelWeight": null,
+          "radarWeight": null
+        },
+        {
+          "leadMinutes": 110,
+          "validTime": "2026-12-08T04:51:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/terrain_spread_110.png",
+          "validPixels": 14997,
+          "modelWeight": null,
+          "radarWeight": null
+        },
+        {
+          "leadMinutes": 120,
+          "validTime": "2026-12-08T05:01:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/terrain_spread_120.png",
+          "validPixels": 14914,
+          "modelWeight": null,
+          "radarWeight": null
+        }
+      ],
+      "source": "terrain-spread"
+    },
+    {
+      "id": "terrain_uplift",
+      "label": "Terrain upslope forcing (experimental)",
+      "description": "Mean 10/100 m weighted wind dot terrain gradient; positive upslope, negative downslope",
+      "units": "m/s",
+      "levels": [
+        -100,
+        -0.5,
+        -0.2,
+        -0.05,
+        -0.005,
+        0.005,
+        0.05,
+        0.2,
+        0.5
+      ],
+      "colors": [
+        "#8c510a",
+        "#bf812d",
+        "#dfc27d",
+        "#f6e8c3",
+        "#d9d9d9",
+        "#c7eae5",
+        "#80cdc1",
+        "#35978f",
+        "#01665e"
+      ],
+      "frames": [
+        {
+          "leadMinutes": 0,
+          "validTime": "2026-12-08T03:01:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/terrain_uplift_000.png",
+          "validPixels": 140919,
+          "modelWeight": null,
+          "radarWeight": null
+        },
+        {
+          "leadMinutes": 10,
+          "validTime": "2026-12-08T03:11:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/terrain_uplift_010.png",
+          "validPixels": 140919,
+          "modelWeight": null,
+          "radarWeight": null
+        },
+        {
+          "leadMinutes": 20,
+          "validTime": "2026-12-08T03:21:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/terrain_uplift_020.png",
+          "validPixels": 140919,
+          "modelWeight": null,
+          "radarWeight": null
+        },
+        {
+          "leadMinutes": 30,
+          "validTime": "2026-12-08T03:31:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/terrain_uplift_030.png",
+          "validPixels": 140919,
+          "modelWeight": null,
+          "radarWeight": null
+        },
+        {
+          "leadMinutes": 40,
+          "validTime": "2026-12-08T03:41:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/terrain_uplift_040.png",
+          "validPixels": 140919,
+          "modelWeight": null,
+          "radarWeight": null
+        },
+        {
+          "leadMinutes": 50,
+          "validTime": "2026-12-08T03:51:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/terrain_uplift_050.png",
+          "validPixels": 140919,
+          "modelWeight": null,
+          "radarWeight": null
+        },
+        {
+          "leadMinutes": 60,
+          "validTime": "2026-12-08T04:01:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/terrain_uplift_060.png",
+          "validPixels": 140919,
+          "modelWeight": null,
+          "radarWeight": null
+        },
+        {
+          "leadMinutes": 70,
+          "validTime": "2026-12-08T04:11:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/terrain_uplift_070.png",
+          "validPixels": 140919,
+          "modelWeight": null,
+          "radarWeight": null
+        },
+        {
+          "leadMinutes": 80,
+          "validTime": "2026-12-08T04:21:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/terrain_uplift_080.png",
+          "validPixels": 140919,
+          "modelWeight": null,
+          "radarWeight": null
+        },
+        {
+          "leadMinutes": 90,
+          "validTime": "2026-12-08T04:31:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/terrain_uplift_090.png",
+          "validPixels": 140919,
+          "modelWeight": null,
+          "radarWeight": null
+        },
+        {
+          "leadMinutes": 100,
+          "validTime": "2026-12-08T04:41:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/terrain_uplift_100.png",
+          "validPixels": 140919,
+          "modelWeight": null,
+          "radarWeight": null
+        },
+        {
+          "leadMinutes": 110,
+          "validTime": "2026-12-08T04:51:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/terrain_uplift_110.png",
+          "validPixels": 140919,
+          "modelWeight": null,
+          "radarWeight": null
+        },
+        {
+          "leadMinutes": 120,
+          "validTime": "2026-12-08T05:01:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/terrain_uplift_120.png",
+          "validPixels": 140919,
+          "modelWeight": null,
+          "radarWeight": null
+        }
+      ],
+      "source": "terrain-uplift"
+    },
+    {
+      "id": "terrain_change",
+      "label": "Terrain enhancement / shadow (experimental)",
+      "description": "Relative correction to radar-only advection; positive wetter, negative drier; dry pixels stay dry",
+      "units": "%",
+      "levels": [
+        -50,
+        -30,
+        -15,
+        -5,
+        -0.5,
+        0.5,
+        5,
+        15,
+        30
+      ],
+      "colors": [
+        "#8c510a",
+        "#bf812d",
+        "#dfc27d",
+        "#f6e8c3",
+        "#d9d9d9",
+        "#c7eae5",
+        "#80cdc1",
+        "#35978f",
+        "#01665e"
+      ],
+      "frames": [
+        {
+          "leadMinutes": 0,
+          "validTime": "2026-12-08T03:01:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/terrain_change_000.png",
+          "validPixels": 19329,
+          "modelWeight": null,
+          "radarWeight": null
+        },
+        {
+          "leadMinutes": 10,
+          "validTime": "2026-12-08T03:11:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/terrain_change_010.png",
+          "validPixels": 16014,
+          "modelWeight": null,
+          "radarWeight": null
+        },
+        {
+          "leadMinutes": 20,
+          "validTime": "2026-12-08T03:21:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/terrain_change_020.png",
+          "validPixels": 15909,
+          "modelWeight": null,
+          "radarWeight": null
+        },
+        {
+          "leadMinutes": 30,
+          "validTime": "2026-12-08T03:31:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/terrain_change_030.png",
+          "validPixels": 15823,
+          "modelWeight": null,
+          "radarWeight": null
+        },
+        {
+          "leadMinutes": 40,
+          "validTime": "2026-12-08T03:41:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/terrain_change_040.png",
+          "validPixels": 15665,
+          "modelWeight": null,
+          "radarWeight": null
+        },
+        {
+          "leadMinutes": 50,
+          "validTime": "2026-12-08T03:51:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/terrain_change_050.png",
+          "validPixels": 15540,
+          "modelWeight": null,
+          "radarWeight": null
+        },
+        {
+          "leadMinutes": 60,
+          "validTime": "2026-12-08T04:01:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/terrain_change_060.png",
+          "validPixels": 15471,
+          "modelWeight": null,
+          "radarWeight": null
+        },
+        {
+          "leadMinutes": 70,
+          "validTime": "2026-12-08T04:11:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/terrain_change_070.png",
+          "validPixels": 15381,
+          "modelWeight": null,
+          "radarWeight": null
+        },
+        {
+          "leadMinutes": 80,
+          "validTime": "2026-12-08T04:21:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/terrain_change_080.png",
+          "validPixels": 15286,
+          "modelWeight": null,
+          "radarWeight": null
+        },
+        {
+          "leadMinutes": 90,
+          "validTime": "2026-12-08T04:31:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/terrain_change_090.png",
+          "validPixels": 15229,
+          "modelWeight": null,
+          "radarWeight": null
+        },
+        {
+          "leadMinutes": 100,
+          "validTime": "2026-12-08T04:41:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/terrain_change_100.png",
+          "validPixels": 15133,
+          "modelWeight": null,
+          "radarWeight": null
+        },
+        {
+          "leadMinutes": 110,
+          "validTime": "2026-12-08T04:51:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/terrain_change_110.png",
+          "validPixels": 14997,
+          "modelWeight": null,
+          "radarWeight": null
+        },
+        {
+          "leadMinutes": 120,
+          "validTime": "2026-12-08T05:01:00Z",
+          "image": "runs/20261208T030755Z_b38908f4/terrain_change_120.png",
+          "validPixels": 14914,
+          "modelWeight": null,
+          "radarWeight": null
+        }
+      ],
+      "source": "terrain-factor"
     }
   ]
 }

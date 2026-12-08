@@ -4,7 +4,9 @@ import argparse
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from urllib.error import URLError
 import uuid
+import warnings
 
 import numpy as np
 from pysteps.extrapolation.semilagrangian import extrapolate
@@ -12,14 +14,16 @@ from pysteps.motion.lucaskanade import dense_lucaskanade
 from pysteps.utils.interpolate import idwinterp2d
 
 if __package__:
+    from . import terrain_nowcast
     from .generate_nz_ensemble import (
         DATASETS, RAIN, TileClient, common_grid, ensemble_statistics, load_fields,
-        parse_time, publish_manifest, write_product,
+        parse_time, publish_manifest, SPREAD_COLORS, SPREAD_LEVELS, write_product,
     )
 else:
+    import terrain_nowcast
     from generate_nz_ensemble import (
         DATASETS, RAIN, TileClient, common_grid, ensemble_statistics, load_fields,
-        parse_time, publish_manifest, write_product,
+        parse_time, publish_manifest, SPREAD_COLORS, SPREAD_LEVELS, write_product,
     )
 
 
@@ -87,7 +91,8 @@ def radar_motion(rates: np.ndarray, times: list[datetime], interval: int) -> tup
                       "units": f"grid pixels per {interval} minutes", "wrfWindUsed": False}
 
 
-def radar_forecast(rates: np.ndarray, times: list[datetime], interval: int, horizon: int) -> tuple[np.ndarray, dict]:
+def radar_forecast(rates: np.ndarray, times: list[datetime], interval: int,
+                   horizon: int) -> tuple[np.ndarray, dict, np.ndarray]:
     if interval <= 0 or horizon <= 0 or horizon % interval:
         raise ValueError("Horizon must be a positive multiple of the positive interval")
     if not np.isfinite(rates[-1]).any():
@@ -95,7 +100,7 @@ def radar_forecast(rates: np.ndarray, times: list[datetime], interval: int, hori
     velocity, evidence = radar_motion(rates, times, interval)
     future = extrapolate(rates[-1], velocity, horizon // interval,
                          outval=np.nan, allow_nonfinite_values=True)
-    return np.concatenate((rates[-1][None], future)), evidence
+    return np.concatenate((rates[-1][None], future)), evidence, velocity
 
 
 def model_brackets(metas: list[dict], targets: list[datetime]) -> list[tuple[str, str, float]]:
@@ -131,7 +136,7 @@ def blend_members(radar: np.ndarray, models: np.ndarray, leads: np.ndarray) -> n
     return result
 
 
-def generate(output: Path, interval: int = 10, horizon: int = 120) -> dict:
+def generate(output: Path, interval: int = 10, horizon: int = 120, *, terrain: bool = False) -> dict:
     if interval <= 0 or horizon <= 0 or horizon % interval:
         raise ValueError("Horizon must be a positive multiple of the positive interval")
     client = TileClient()
@@ -146,7 +151,7 @@ def generate(output: Path, interval: int = 10, horizon: int = 120) -> dict:
         print(f"Loading observed radar {stamp}", flush=True)
         dbz = load_fields(client, RADAR, stamp, stamp, (REFLECTIVITY,), grid)[REFLECTIVITY]
         fields.append(reflectivity_to_rain(dbz))
-    radar, motion = radar_forecast(np.stack(fields), times, interval, horizon)
+    radar, motion, velocity = radar_forecast(np.stack(fields), times, interval, horizon)
     leads = np.arange(0, horizon + 1, interval)
     targets = [times[-1] + timedelta(minutes=int(lead)) for lead in leads]
     brackets = model_brackets(metas, targets)
@@ -182,6 +187,30 @@ def generate(output: Path, interval: int = 10, horizon: int = 120) -> dict:
     ]
     products.extend((member["id"], f"Radar + {member['label']}", f"Model cycle {member['modelCycle']}",
                      frames, "blend") for member, frames in zip(provenance, blended))
+    terrain_info = {"status": "disabled"}
+    if terrain:
+        try:
+            terrain_fields, terrain_info = terrain_nowcast.forecast(
+                client, DATASETS, metas, grid, brackets, radar, velocity, leads, interval,
+                Path(__file__).resolve().parents[1] / ".cache" / "nowcast-dem")
+        except (URLError, OSError, ValueError) as error:
+            warnings.warn(f"Experimental terrain products unavailable: {error}", RuntimeWarning)
+            terrain_info = {"status": "unavailable", "error": str(error)}
+        else:
+            products.extend([
+                ("terrain_mean", "Terrain-adjusted radar (experimental)",
+                 "Radar motion retained; moisture-aware 10/100 m WRF terrain response, bounded 0.5x-2x",
+                 terrain_fields["terrain_mean"], "terrain"),
+                ("terrain_spread", "Terrain-member spread (experimental)",
+                 "Sensitivity to six correlated atmospheric members; not calibrated uncertainty",
+                 terrain_fields["terrain_spread"], "terrain-spread"),
+                ("terrain_uplift", "Terrain upslope forcing (experimental)",
+                 "Mean 10/100 m weighted wind dot terrain gradient; positive upslope, negative downslope",
+                 terrain_fields["terrain_uplift"], "terrain-uplift"),
+                ("terrain_change", "Terrain enhancement / shadow (experimental)",
+                 "Relative correction to radar-only advection; positive wetter, negative drier; dry pixels stay dry",
+                 terrain_fields["terrain_change"], "terrain-factor"),
+            ])
     run_id = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ") + "_" + uuid.uuid4().hex[:8]
     directory = output / "runs" / run_id
     directory.mkdir(parents=True)
@@ -196,6 +225,7 @@ def generate(output: Path, interval: int = 10, horizon: int = 120) -> dict:
         "blend": {"radarOnlyThroughMinutes": 60, "halfModelAtMinutes": 120,
                   "maximumModelWeight": 0.5, "noModelFillOutsideRadar": True},
         "members": provenance, "bounds": grid.bounds,
+        "terrain": terrain_info,
         "grid": {"crs": "EPSG:3857", "tileZoom": grid.zoom, "shape": [len(grid.y), len(grid.x)], "northUp": True},
         "intervalMinutes": interval, "horizonMinutes": horizon,
         "limitations": [
@@ -211,10 +241,18 @@ def generate(output: Path, interval: int = 10, horizon: int = 120) -> dict:
     origin = np.datetime64(times[-1].replace(tzinfo=None), "ns")
     weights = model_weights(leads)
     for key, label, description, frames, source in products:
-        product = write_product(directory, run_id, key, label, description, frames, origin, interval)
+        units, palette = "mm/h", None
+        if source == "terrain-uplift":
+            units, palette = "m/s", terrain_nowcast.UPLIFT_PALETTE
+        elif source == "terrain-factor":
+            units, palette = "%", terrain_nowcast.CHANGE_PALETTE
+        elif source == "terrain-spread":
+            palette = (SPREAD_LEVELS, SPREAD_COLORS)
+        product = write_product(directory, run_id, key, label, description, frames, origin, interval,
+                                units=units, palette=palette)
         product["source"] = source
         for i, frame in enumerate(product["frames"]):
-            if source == "spread":
+            if source == "spread" or source.startswith("terrain"):
                 frame["modelWeight"] = None
                 frame["radarWeight"] = None
             else:
@@ -232,8 +270,9 @@ def main() -> None:
     parser.add_argument("--output", type=Path, default=Path(__file__).resolve().parents[1] / "main" / "nowcast")
     parser.add_argument("--interval", type=int, default=10)
     parser.add_argument("--horizon", type=int, default=120)
+    parser.add_argument("--terrain", action="store_true", help="Include experimental DEM/WRF terrain adjustment")
     args = parser.parse_args()
-    manifest = generate(args.output, args.interval, args.horizon)
+    manifest = generate(args.output, args.interval, args.horizon, terrain=args.terrain)
     print(f"Published radar-led forecast from {manifest['analysisTime']}; "
           "100% radar through +60 min; maximum 50% WRF at +120 min.")
 
