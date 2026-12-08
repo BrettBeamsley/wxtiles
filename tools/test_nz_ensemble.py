@@ -13,7 +13,7 @@ from pyproj import CRS
 
 from tools.generate_nz_ensemble import (
     DATASETS, EAST, NORTH, RAIN, common_grid, common_time, decode_tile,
-    ensemble_statistics, generate, load_member, validate_metadata,
+    ensemble_statistics, generate, load_member, validate_metadata, write_product,
 )
 from tools.generate_rain_nowcast import WrfInput, predict
 
@@ -133,6 +133,21 @@ class NzEnsembleTests(unittest.TestCase):
         self.assertAlmostEqual(spread[1, 1, 1], np.sqrt(35 / 3))
         self.assertTrue(np.isnan(mean[0, 0, 0]))
         self.assertTrue(np.isnan(spread[0, 0, 0]))
+
+    def test_spread_displays_zero_and_small_values_but_not_missing_data(self):
+        with tempfile.TemporaryDirectory() as directory:
+            values = np.array([[[0, 0.005, 0.02, 0.07, np.nan, 7.0]]])
+            product = write_product(Path(directory), "test", "spread", "Spread", "Test",
+                                    values, np.datetime64("2026-01-01"), 10)
+            self.assertEqual(product["levels"][:3], [0, 0.01, 0.05])
+            with Image.open(Path(directory) / "spread_000.png") as image:
+                pixels = np.asarray(image)[0]
+            self.assertTrue(np.all(pixels[[0, 1, 2, 3, 5], 3] == 255))
+            self.assertEqual(pixels[4, 3], 0)
+            np.testing.assert_array_equal(pixels[0], pixels[1])
+            self.assertFalse(np.array_equal(pixels[1], pixels[2]))
+            self.assertFalse(np.array_equal(pixels[2], pixels[3]))
+            self.assertEqual(tuple(pixels[5, :3]), tuple(bytes.fromhex(product["colors"][-1][1:])))
 
     def test_six_real_member_identities_and_eight_products_are_published_atomically(self):
         with tempfile.TemporaryDirectory() as directory:

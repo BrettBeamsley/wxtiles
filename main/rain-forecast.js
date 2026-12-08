@@ -66,7 +66,10 @@ export function setupRainForecast(map, onVisibilityChange) {
         frame.leadMinutes === 0 && product.source !== "spread"
           ? "Radar-derived rain estimate (Z-R conversion)." : "Radar-led prediction, not a future observation.";
       const weights = product.source === "spread"
-        ? "Spread is zero in the first hour by construction, not confidence."
+        ? `Spread is zero through +60 min by construction, not confidence. ${
+          product.levels[0] === 0
+            ? "The lowest legend bin includes zero; transparent areas have no valid spread data."
+            : `Values below ${product.levels[0]} mm/h and missing data are transparent; regenerate for a zero-inclusive scale.`}`
         : `Radar ${Math.round(frame.radarWeight * 100)}% / WRF ${Math.round(frame.modelWeight * 100)}%.`;
       const method = product.source === "model" ? "WRF rain rates interpolated to the displayed valid time; radar motion is not used" : manifest.motion;
       const caveat = product.source === "model" ? "Model spread is not calibrated uncertainty." :

@@ -185,11 +185,11 @@ def mercator_grid(data: WrfInput, size: int) -> tuple[np.ndarray, list[list[floa
     return sample_coordinates, [[min_lat, min_lon], [max_lat, max_lon]]
 
 
-def colorize(rate: np.ndarray) -> np.ndarray:
-    indices = np.searchsorted(LEVELS, rate, side="right") - 1
-    palette = np.array([tuple(bytes.fromhex(color[1:])) + (255,) for color in COLORS], dtype=np.uint8)
-    rgba = palette[np.clip(indices, 0, len(COLORS) - 1)]
-    rgba[~np.isfinite(rate) | (rate < LEVELS[0])] = 0
+def colorize(rate: np.ndarray, levels: list[float] = LEVELS, colors: list[str] = COLORS) -> np.ndarray:
+    indices = np.searchsorted(levels, rate, side="right") - 1
+    palette = np.array([tuple(bytes.fromhex(color[1:])) + (255,) for color in colors], dtype=np.uint8)
+    rgba = palette[np.clip(indices, 0, len(colors) - 1)]
+    rgba[~np.isfinite(rate) | (rate < levels[0])] = 0
     return rgba
 
 

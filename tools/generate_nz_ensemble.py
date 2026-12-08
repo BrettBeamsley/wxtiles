@@ -217,13 +217,19 @@ def ensemble_statistics(members: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
     return np.mean(members, axis=0), np.std(members, axis=0, ddof=0)
 
 
+SPREAD_LEVELS = [0, 0.01, 0.05, 0.1, 0.25, 0.5, 1, 2, 5]
+SPREAD_COLORS = ["#d9d9d9", "#c5e8ff", "#91cfff", "#369cf0", "#2066d6",
+                 "#29b567", "#e4d635", "#f49b27", "#e44735"]
+
+
 def write_product(directory: Path, run_id: str, key: str, label: str, description: str,
                   frames: np.ndarray, origin: np.datetime64, interval: int) -> dict:
+    levels, colors = (SPREAD_LEVELS, SPREAD_COLORS) if key == "spread" else (LEVELS, COLORS)
     product = {"id": key, "label": label, "description": description, "units": "mm/h",
-               "levels": LEVELS, "colors": COLORS, "frames": []}
+               "levels": levels, "colors": colors, "frames": []}
     for i, frame in enumerate(frames):
         image_name = f"{key}_{i * interval:03d}.png"
-        Image.fromarray(colorize(frame[::-1])).save(directory / image_name)
+        Image.fromarray(colorize(frame[::-1], levels, colors)).save(directory / image_name)
         product["frames"].append({
             "leadMinutes": i * interval,
             "validTime": utc_string(origin + np.timedelta64(i * interval, "m")),

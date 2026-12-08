@@ -106,6 +106,9 @@ The selector also offers **Radar-only extrapolation**, **WRF-only comparison**,
 blended-member spread and each radar/WRF member. Spread is model disagreement,
 **not calibrated forecast uncertainty or a probability**. It is zero in the first
 hour **by construction**, not because the radar nowcast is certain.
+Spread has its own scale: the lowest bin starts at zero and the next starts at
+0.01 mm/h, so valid zero and small differences are visible. Transparent spread
+pixels indicate missing coverage, not zero disagreement.
 There are 13 frames per product: the initial field and +10 through +120 minutes.
 Only the initial radar field represents an observation-derived estimate;
 future frames are predictions, even when labelled 100% radar.
