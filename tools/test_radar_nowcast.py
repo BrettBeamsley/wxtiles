@@ -11,7 +11,7 @@ from scipy.ndimage import shift
 from tools.generate_nz_ensemble import DATASETS, TileClient
 from tools.generate_radar_nowcast import (
     RADAR, blend_members, generate, model_brackets, model_weights, radar_forecast,
-    radar_motion, reflectivity_to_rain, select_scans,
+    radar_motion, reflectivity_to_rain, select_scans, write_alert_image,
 )
 
 
@@ -26,6 +26,14 @@ def radar_meta(value: datetime) -> dict:
 
 
 class RadarNowcastTests(unittest.TestCase):
+    def test_alert_image_distinguishes_dry_rain_and_unknown_and_is_north_up(self):
+        frame = np.array([[np.nan, 0.099], [0.1, 2.0]])
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "alert.png"
+            write_alert_image(frame, path)
+            with Image.open(path) as image:
+                np.testing.assert_array_equal(np.array(image), [[255, 255], [0, 128]])
+
     def test_reflectivity_conversion_preserves_missing_and_distinguishes_dry(self):
         dbz = np.array([[10 * np.log10(200), 30, -31.5, np.nan]])
         rain = reflectivity_to_rain(dbz)
@@ -141,6 +149,7 @@ class RadarNowcastTests(unittest.TestCase):
             self.assertEqual(len(second["products"]), 10)
             self.assertEqual(second["products"][0]["id"], "radar_mean")
             for i in range(7):
+                self.assertTrue((Path(directory) / second["products"][0]["frames"][i]["alertImage"]).is_file())
                 with Image.open(Path(directory) / first["products"][0]["frames"][i]["image"]) as a, \
                         Image.open(Path(directory) / second["products"][0]["frames"][i]["image"]) as b, \
                         Image.open(Path(directory) / second["products"][1]["frames"][i]["image"]) as radar:

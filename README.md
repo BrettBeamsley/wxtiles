@@ -150,6 +150,15 @@ explicit HTTP 204 `x-not-found`/`y-not-found` responses are reported as unknown
 coverage. Other request or encoding errors fail rather than being treated as dry.
 The common zoom-5 grid is coarser than native radar resolution.
 
+### Android rain alerts
+
+The experimental [Android rain-alert app](android-rain-alert/README.md) checks
+this forecast at the phone's location and can notify when rain is predicted in
+the next 40 minutes. Android background checks and the forecast are not
+reliable enough for warning-quality use. The generator publishes separate
+alert images that distinguish missing coverage from dry pixels; the updated
+generator must be deployed before the app can use the public forecast.
+
 ### Experimental flow-dependent terrain adjustment
 
 Select **Terrain-adjusted radar (experimental)** in the forecast product selector.

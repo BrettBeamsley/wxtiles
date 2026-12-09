@@ -9,6 +9,7 @@ import uuid
 import warnings
 
 import numpy as np
+from PIL import Image
 from pysteps.extrapolation.semilagrangian import extrapolate
 from pysteps.motion.lucaskanade import dense_lucaskanade
 from pysteps.utils.interpolate import idwinterp2d
@@ -30,6 +31,12 @@ else:
 RADAR = "obs-radar.rain.nzl.national"
 REFLECTIVITY = "reflectivity"
 FRESHNESS_MINUTES = 20
+
+
+def write_alert_image(frame: np.ndarray, path: Path) -> None:
+    """Encode unknown, dry and >=0.1 mm/h pixels as 0, 128 and 255."""
+    values = np.where(np.isfinite(frame), np.where(frame >= 0.1, 255, 128), 0)
+    Image.fromarray(values[::-1].astype(np.uint8)).save(path)
 
 
 def select_scans(instances: list[dict], now: datetime) -> list[dict]:
@@ -252,6 +259,10 @@ def generate(output: Path, interval: int = 10, horizon: int = 120, *, terrain: b
                                 units=units, palette=palette)
         product["source"] = source
         for i, frame in enumerate(product["frames"]):
+            if key == "radar_mean" and leads[i] <= 60:
+                name = f"alert_{int(leads[i]):03d}.png"
+                write_alert_image(frames[i], directory / name)
+                frame["alertImage"] = f"runs/{run_id}/{name}"
             if source == "spread" or source.startswith("terrain"):
                 frame["modelWeight"] = None
                 frame["radarWeight"] = None

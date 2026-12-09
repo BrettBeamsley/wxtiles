@@ -1,1 +1,5 @@
 .cache/nowcast-dem/
+/android-rain-alert/.gradle/
+/android-rain-alert/build/
+/android-rain-alert/app/build/
+/android-rain-alert/local.properties
