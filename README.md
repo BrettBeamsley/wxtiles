@@ -143,7 +143,10 @@ next run 10 minutes after it started; the cron schedule is a backup that restart
 this chain if it stops. Source or generation failures prevent a new deployment
 but do not stop the chain. The previous published forecast stays in place and the viewer shows
 **STALE RADAR / REGENERATE** after 20 minutes; a reload cannot make old data current.
-Check the GitHub Actions run logs for generation and deployment failures.
+The deployment waits for the uploaded artifact and verifies that the public
+manifest and a forecast frame match the generated run. If Pages reports success
+but still serves an older forecast, verification fails after retries; the next
+refresh remains scheduled. Check GitHub Actions run logs for these failures.
 Local output still requires running the command above.
 The numerical tiles can be PNG even at a `.webp` URL. Their v1 data header is checked;
 explicit HTTP 204 `x-not-found`/`y-not-found` responses are reported as unknown

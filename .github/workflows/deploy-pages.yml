@@ -17,14 +17,14 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
     env:
       OPENBLAS_NUM_THREADS: "1"
       OMP_NUM_THREADS: "1"
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    outputs:
+      artifact-id: ${{ steps.upload.outputs.artifact_id }}
+      forecast-image: ${{ steps.forecast.outputs.image }}
 
     steps:
       - name: Checkout
@@ -49,17 +49,89 @@ jobs:
       - name: Generate current radar-led forecast
         run: python tools/generate_radar_nowcast.py --terrain
 
+      - name: Record forecast identity
+        id: forecast
+        run: |
+          image=$(jq -er '.products[0].frames[0].image |
+            select(type == "string" and test("^runs/[A-Za-z0-9_-]+/[A-Za-z0-9_.-]+\\.png$"))' main/nowcast/manifest.json)
+          echo "image=$image" >> "$GITHUB_OUTPUT"
+
       - name: Configure Pages
         uses: actions/configure-pages@v5
 
       - name: Upload Artifact
+        id: upload
         uses: actions/upload-pages-artifact@v4
         with:
           path: .
 
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Wait for uploaded artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          ARTIFACT_ID: ${{ needs.build.outputs.artifact-id }}
+        run: |
+          if [[ ! "$ARTIFACT_ID" =~ ^[0-9]+$ ]]; then
+            echo "::error::Upload did not return a valid artifact ID."
+            exit 1
+          fi
+          for attempt in {1..12}; do
+            artifacts=$(gh api --paginate "repos/$GH_REPO/actions/runs/$GITHUB_RUN_ID/artifacts?per_page=100" \
+              --jq '.artifacts[] | select(.name == "github-pages" and .expired == false) | .id')
+            if grep -Fxq "$ARTIFACT_ID" <<< "$artifacts"; then
+              echo "Artifact $ARTIFACT_ID is visible."
+              exit 0
+            fi
+            echo "Artifact $ARTIFACT_ID not visible yet (attempt $attempt/12)."
+            sleep 5
+          done
+          echo "::error::Uploaded Pages artifact did not become visible."
+          exit 1
+
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+      - name: Verify published forecast
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+          EXPECTED_IMAGE: ${{ needs.build.outputs.forecast-image }}
+        run: |
+          if [[ -z "$PAGE_URL" || -z "$EXPECTED_IMAGE" ]]; then
+            echo "::error::Missing Pages URL or generated forecast identity."
+            exit 1
+          fi
+          base="${PAGE_URL%/}/main/nowcast"
+          for attempt in {1..12}; do
+            url="$base/manifest.json?run=$GITHUB_RUN_ID&attempt=$attempt"
+            if curl --fail --silent --show-error --location --max-time 15 \
+                -H 'Cache-Control: no-cache' "$url" -o "$RUNNER_TEMP/published-manifest.json"; then
+              actual=$(jq -er '.products[0].frames[0].image | select(type == "string")' \
+                "$RUNNER_TEMP/published-manifest.json") || actual=""
+              if [[ "$actual" == "$EXPECTED_IMAGE" ]] &&
+                  curl --fail --silent --show-error --location --max-time 15 \
+                    "$base/$EXPECTED_IMAGE" -o "$RUNNER_TEMP/published-forecast.png"; then
+                echo "Published manifest and forecast frame match $EXPECTED_IMAGE."
+                exit 0
+              fi
+              echo "Published frame: ${actual:-invalid manifest}; expected: $EXPECTED_IMAGE."
+            fi
+            echo "Forecast not yet available (attempt $attempt/12)."
+            sleep 10
+          done
+          echo "::error::Pages reported success but the generated forecast is not publicly available."
+          exit 1
 
   # GitHub's cron scheduler can be delayed or skipped, so each run queues the
   # next one 10 minutes after it started. The pages concurrency group keeps at
