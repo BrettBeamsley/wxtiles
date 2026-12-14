@@ -147,6 +147,11 @@ The deployment waits for the uploaded artifact and verifies that the public
 manifest and a forecast frame match the generated run. If Pages reports success
 but still serves an older forecast, verification fails after retries; the next
 refresh remains scheduled. Check GitHub Actions run logs for these failures.
+An independent 10-minute monitor reports once per published forecast if its radar
+input is over 30 minutes old and both artifact-unavailability and failed-publication
+errors have occurred since that forecast was generated. It opens a GitHub issue
+and fails its workflow so GitHub can email the workflow creator if failure emails
+are enabled. Monitor errors also fail the workflow; GitHub scheduling can be delayed.
 Local output still requires running the command above.
 The numerical tiles can be PNG even at a `.webp` URL. Their v1 data header is checked;
 explicit HTTP 204 `x-not-found`/`y-not-found` responses are reported as unknown
