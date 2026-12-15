@@ -167,6 +167,10 @@ reliable enough for warning-quality use. The generator publishes separate
 alert images that distinguish missing coverage from dry pixels; the updated
 generator must be deployed before the app can use the public forecast.
 
+An experimental [iPhone Rain Alert project](ios-rain-alert/README.md) is also
+available. It has not yet been built or tested on an iPhone. iOS controls
+background scheduling, so timely checks and notifications cannot be guaranteed.
+
 ### Experimental flow-dependent terrain adjustment
 
 Select **Terrain-adjusted radar (experimental)** in the forecast product selector.

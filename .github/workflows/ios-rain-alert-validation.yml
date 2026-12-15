@@ -1,0 +1,24 @@
+name: iOS Rain Alert validation
+
+on:
+  push:
+    branches: [ios-rain-alert-ci]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: macos-15
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Choose an iPhone simulator
+        id: simulator
+        shell: bash
+        run: |
+          xcrun simctl list devices available --json > "$RUNNER_TEMP/simulators.json"
+          python3 -c 'import json,sys; d=json.load(open(sys.argv[1]))["devices"]; print(next(x["udid"] for runtime, devices in d.items() if "iOS" in runtime for x in devices if x["isAvailable"] and x["name"].startswith("iPhone")))' "$RUNNER_TEMP/simulators.json" | awk '{print "id=" $0}' >> "$GITHUB_OUTPUT"
+      - name: Build and test
+        working-directory: ios-rain-alert
+        run: xcodebuild -project RainAlert.xcodeproj -scheme RainAlert -destination 'platform=iOS Simulator,id=${{ steps.simulator.outputs.id }}' CODE_SIGNING_ALLOWED=NO test
