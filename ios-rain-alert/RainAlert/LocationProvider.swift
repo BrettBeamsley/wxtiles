@@ -2,7 +2,7 @@ import CoreLocation
 import Foundation
 
 @MainActor
-final class LocationProvider: NSObject, CLLocationManagerDelegate {
+final class LocationProvider: NSObject, @preconcurrency CLLocationManagerDelegate {
     let manager = CLLocationManager()
     private var continuation: CheckedContinuation<CLLocation, Error>?
     private var timeout: Task<Void, Never>?
