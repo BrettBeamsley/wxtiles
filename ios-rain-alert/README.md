@@ -8,8 +8,8 @@ and issues a local notification for estimated rain of at least 0.1 mm/h within
 and missing coverage remain distinct; stale data and unavailable forecasts are
 reported rather than treated as dry.
 
-**Important:** this project has not yet been built or tested on a Mac or iPhone.
-It is not a warning-quality service. iOS determines if and when background
+**Important:** this project has not yet been tested on an iPhone. It is not a
+warning-quality service. iOS determines if and when background
 refresh runs: the requested 15 minutes is only an earliest time, not an
 interval or a guarantee. Checks can be substantially delayed or never run,
 including after the app is force-quit, with Background App Refresh disabled,
